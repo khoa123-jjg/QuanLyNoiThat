@@ -1,0 +1,95 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|d:\\bai_ck_cnx\\quanlynoithat\\quanlynoithat\\dataaccess\\xmlhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|solutionrelative:quanlynoithat\\dataaccess\\xmlhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|d:\\bai_ck_cnx\\quanlynoithat\\quanlynoithat\\dataaccess\\sanphamrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|solutionrelative:quanlynoithat\\dataaccess\\sanphamrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|d:\\bai_ck_cnx\\quanlynoithat\\quanlynoithat\\xmldata\\sanpham.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|solutionrelative:quanlynoithat\\xmldata\\sanpham.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|d:\\bai_ck_cnx\\quanlynoithat\\quanlynoithat\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{7FCD3BE5-7181-4E5E-967E-3590A31DE2EC}|QuanLyNoiThat\\QuanLyNoiThat.csproj|solutionrelative:quanlynoithat\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "XmlHelper.cs",
+              "DocumentMoniker": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\DataAccess\\XmlHelper.cs",
+              "RelativeDocumentMoniker": "QuanLyNoiThat\\DataAccess\\XmlHelper.cs",
+              "ToolTip": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\DataAccess\\XmlHelper.cs",
+              "RelativeToolTip": "QuanLyNoiThat\\DataAccess\\XmlHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T09:22:34.381Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SanPham.xml",
+              "DocumentMoniker": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\XMLData\\SanPham.xml",
+              "RelativeDocumentMoniker": "QuanLyNoiThat\\XMLData\\SanPham.xml",
+              "ToolTip": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\XMLData\\SanPham.xml",
+              "RelativeToolTip": "QuanLyNoiThat\\XMLData\\SanPham.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-12-15T09:01:16.219Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SanPhamRepository.cs",
+              "DocumentMoniker": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\DataAccess\\SanPhamRepository.cs",
+              "RelativeDocumentMoniker": "QuanLyNoiThat\\DataAccess\\SanPhamRepository.cs",
+              "ToolTip": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\DataAccess\\SanPhamRepository.cs",
+              "RelativeToolTip": "QuanLyNoiThat\\DataAccess\\SanPhamRepository.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAwwGEAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T09:00:17.795Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\Form1.cs",
+              "RelativeDocumentMoniker": "QuanLyNoiThat\\Form1.cs",
+              "ToolTip": "D:\\Bai_CK_CNX\\QuanLyNoiThat\\QuanLyNoiThat\\Form1.cs [Design]",
+              "RelativeToolTip": "QuanLyNoiThat\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T08:20:16.713Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

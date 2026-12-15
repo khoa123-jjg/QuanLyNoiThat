@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TaiKhoans>
+  <TaiKhoan maTK="TK001">
+    <TenDangNhap>admin</TenDangNhap>
+    <MatKhau>123456</MatKhau>
+    <HoTen>Nguyễn Văn Quản Trị</HoTen>
+    <VaiTro>Admin</VaiTro>
+    <TrangThai>true</TrangThai>
+  </TaiKhoan>
+  <TaiKhoan maTK="TK002">
+    <TenDangNhap>nhanvien01</TenDangNhap>
+    <MatKhau>123456</MatKhau>
+    <HoTen>Trần Thị Thu Hà</HoTen>
+    <VaiTro>NhanVien</VaiTro>
+    <TrangThai>true</TrangThai>
+  </TaiKhoan>
+</TaiKhoans>

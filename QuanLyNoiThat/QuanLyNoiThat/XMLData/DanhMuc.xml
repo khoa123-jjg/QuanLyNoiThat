@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DanhMucs>
+  <DanhMuc maDM="DM001">
+    <TenDM>Nội thất phòng khách</TenDM>
+    <MoTa>Sofa, bàn trà, kệ tivi và tủ trang trí phòng khách</MoTa>
+  </DanhMuc>
+  <DanhMuc maDM="DM002">
+    <TenDM>Nội thất phòng ngủ</TenDM>
+    <MoTa>Giường ngủ, tủ quần áo, bàn trang điểm và tab đầu giường</MoTa>
+  </DanhMuc>
+  <DanhMuc maDM="DM003">
+    <TenDM>Nội thất phòng ăn</TenDM>
+    <MoTa>Bàn ăn, ghế ăn và tủ bếp</MoTa>
+  </DanhMuc>
+  <DanhMuc maDM="DM004">
+    <TenDM>Nội thất văn phòng</TenDM>
+    <MoTa>Bàn làm việc, ghế xoay văn phòng và tủ hồ sơ</MoTa>
+  </DanhMuc>
+</DanhMucs>

@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SanPhams>
+  <SanPham maSP="SP001">
+    <TenSP>Sofa Gỗ Sồi 3 Chỗ</TenSP>
+    <MaDM>DM001</MaDM>
+    <MaNCC>NCC001</MaNCC>
+    <ChatLieu>Gỗ sồi tự nhiên</ChatLieu>
+    <KichThuoc>220x85x75 cm</KichThuoc>
+    <MauSac>Nâu tự nhiên</MauSac>
+    <GiaNhap>8500000</GiaNhap>
+    <GiaBan>12000000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <DonViTinh>Bộ</DonViTinh>
+    <HinhAnh>Images/sofa_go_soi.jpg</HinhAnh>
+  </SanPham>
+  <SanPham maSP="SP002">
+    <TenSP>Bàn Trà Mặt Đá Marble</TenSP>
+    <MaDM>DM001</MaDM>
+    <MaNCC>NCC003</MaNCC>
+    <ChatLieu>Đá nhân tạo, khung sắt sơn tĩnh điện</ChatLieu>
+    <KichThuoc>120x60x45 cm</KichThuoc>
+    <MauSac>Trắng vân mây</MauSac>
+    <GiaNhap>2200000</GiaNhap>
+    <GiaBan>3500000</GiaBan>
+    <SoLuongTon>15</SoLuongTon>
+    <DonViTinh>Cái</DonViTinh>
+    <HinhAnh>Images/ban_tra_da.jpg</HinhAnh>
+  </SanPham>
+  <SanPham maSP="SP003">
+    <TenSP>Giường Ngủ Gỗ Xoan Đào 1m8</TenSP>
+    <MaDM>DM002</MaDM>
+    <MaNCC>NCC001</MaNCC>
+    <ChatLieu>Gỗ xoan đào</ChatLieu>
+    <KichThuoc>200x180x105 cm</KichThuoc>
+    <MauSac>Nâu cánh gián</MauSac>
+    <GiaNhap>6800000</GiaNhap>
+    <GiaBan>9500000</GiaBan>
+    <SoLuongTon>8</SoLuongTon>
+    <DonViTinh>Cái</DonViTinh>
+    <HinhAnh>Images/giuong_xoan_dao.jpg</HinhAnh>
+  </SanPham>
+  <SanPham maSP="SP004">
+    <TenSP>Bộ Bàn Ăn 6 Ghế Gỗ Cao Su</TenSP>
+    <MaDM>DM003</MaDM>
+    <MaNCC>NCC003</MaNCC>
+    <ChatLieu>Gỗ cao su tự nhiên</ChatLieu>
+    <KichThuoc>160x80x75 cm</KichThuoc>
+    <MauSac>Vàng gỗ sáng</MauSac>
+    <GiaNhap>5200000</GiaNhap>
+    <GiaBan>7800000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <DonViTinh>Bộ</DonViTinh>
+    <HinhAnh>Images/bo_ban_an_6_ghe.jpg</HinhAnh>
+  </SanPham>
+  <SanPham maSP="SP005">
+    <TenSP>Bàn Làm Việc Chân Sắt Chữ U</TenSP>
+    <MaDM>DM004</MaDM>
+    <MaNCC>NCC002</MaNCC>
+    <ChatLieu>Gỗ MDF phủ Melamine, sắt sơn tĩnh điện</ChatLieu>
+    <KichThuoc>120x60x75 cm</KichThuoc>
+    <MauSac>Vàng sồi</MauSac>
+    <GiaNhap>950000</GiaNhap>
+    <GiaBan>1650000</GiaBan>
+    <SoLuongTon>20</SoLuongTon>
+    <DonViTinh>Cái</DonViTinh>
+    <HinhAnh>Images/ban_lam_viec_u.jpg</HinhAnh>
+  </SanPham>
+</SanPhams>
