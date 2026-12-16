@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- Kiểu chuỗi không được rỗng -->
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:pattern value=".*\S.*" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Kiểu tiền tệ không âm -->
+  <xs:simpleType name="NonNegativeMoney">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Kiểu số nguyên không âm -->
+  <xs:simpleType name="NonNegativeInt">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="SanPhams">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="SanPham" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TenSP" type="NonEmptyString" />
+              <xs:element name="MaDM" type="NonEmptyString" />
+              <xs:element name="MaNCC" type="xs:string" />
+              <xs:element name="ChatLieu" type="xs:string" minOccurs="0" />
+              <xs:element name="KichThuoc" type="xs:string" minOccurs="0" />
+              <xs:element name="MauSac" type="xs:string" minOccurs="0" />
+              <xs:element name="GiaNhap" type="NonNegativeMoney" />
+              <xs:element name="GiaBan" type="NonNegativeMoney" />
+              <xs:element name="SoLuongTon" type="NonNegativeInt" />
+              <xs:element name="DonViTinh" type="xs:string" minOccurs="0" />
+              <xs:element name="HinhAnh" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+            <xs:attribute name="maSP" type="NonEmptyString" use="required" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- Đảm bảo mỗi sản phẩm có mã duy nhất -->
+    <xs:unique name="UniqueMaSP">
+      <xs:selector xpath="SanPham" />
+      <xs:field xpath="@maSP" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

@@ -15,6 +15,7 @@ namespace QuanLyNoiThat.Models
         public string DiaChiGiao { get; set; }
         public string MaTK { get; set; }
         public string TrangThai { get; set; }
+        public string GhiChu { get; set; }
         public decimal TongTien { get; set; }
 
         /// <summary>

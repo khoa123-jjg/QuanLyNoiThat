@@ -47,21 +47,35 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataAccess\DanhMucRepository.cs" />
+    <Compile Include="DataAccess\DonHangRepository.cs" />
     <Compile Include="DataAccess\NhaCungCapRepository.cs" />
     <Compile Include="DataAccess\SanPhamRepository.cs" />
     <Compile Include="DataAccess\TaiKhoanRepository.cs" />
     <Compile Include="DataAccess\XmlHelper.cs" />
+    <Compile Include="DataAccess\XmlXPathHelper.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmChiTietDonHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmChiTietDonHang.Designer.cs">
+      <DependentUpon>FrmChiTietDonHang.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\FrmDashboard.Designer.cs">
       <DependentUpon>FrmDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmKiemTraXml.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmKiemTraXml.Designer.cs">
+      <DependentUpon>FrmKiemTraXml.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmLogin.cs">
       <SubType>Form</SubType>
@@ -75,11 +89,23 @@
     <Compile Include="Forms\FrmMain.Designer.cs">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmTaoDonHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmTaoDonHang.Designer.cs">
+      <DependentUpon>FrmTaoDonHang.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\UC_DanhMuc.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Forms\UC_DanhMuc.Designer.cs">
       <DependentUpon>UC_DanhMuc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UC_DonHang.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_DonHang.Designer.cs">
+      <DependentUpon>UC_DonHang.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\UC_NhaCungCap.cs">
       <SubType>UserControl</SubType>
@@ -103,9 +129,11 @@
     <Compile Include="Program.cs" />
     <Compile Include="Services\DanhMucService.cs" />
     <Compile Include="Services\DashboardService.cs" />
+    <Compile Include="Services\DonHangService.cs" />
     <Compile Include="Services\NhaCungCapService.cs" />
     <Compile Include="Services\SanPhamService.cs" />
     <Compile Include="Services\TaiKhoanService.cs" />
+    <Compile Include="Services\XmlValidationService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -146,6 +174,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="XMLData\TaiKhoan.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="XMLSchema\DonHang.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="XMLSchema\SanPham.xsd">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

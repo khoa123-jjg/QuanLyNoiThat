@@ -13,3 +13,5 @@ d:\Bai_CK_CNX\QuanLyNoiThat\QuanLyNoiThat\bin\Debug\XMLData\NhaCungCap.xml
 d:\Bai_CK_CNX\QuanLyNoiThat\QuanLyNoiThat\bin\Debug\XMLData\PhieuNhap.xml
 d:\Bai_CK_CNX\QuanLyNoiThat\QuanLyNoiThat\bin\Debug\XMLData\SanPham.xml
 d:\Bai_CK_CNX\QuanLyNoiThat\QuanLyNoiThat\bin\Debug\XMLData\TaiKhoan.xml
+d:\Bai_CK_CNX\QuanLyNoiThat\QuanLyNoiThat\bin\Debug\XMLSchema\DonHang.xsd
+d:\Bai_CK_CNX\QuanLyNoiThat\QuanLyNoiThat\bin\Debug\XMLSchema\SanPham.xsd

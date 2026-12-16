@@ -13,6 +13,7 @@ namespace QuanLyNoiThat.Services
     public class SanPhamService
     {
         private readonly SanPhamRepository _repo = new SanPhamRepository();
+        private readonly XmlXPathHelper _xpathHelper = new XmlXPathHelper();
 
         public List<SanPham> GetAll()
         {
@@ -20,19 +21,41 @@ namespace QuanLyNoiThat.Services
         }
 
         /// <summary>
-        /// Tìm kiếm sản phẩm theo từ khóa và lọc theo mã danh mục (nếu có).
+        /// Tìm kiếm sản phẩm theo từ khóa và lọc theo mã danh mục bằng XPath thực tế.
         /// </summary>
         public List<SanPham> SearchAndFilter(string keyword, string maDM)
         {
-            List<SanPham> ketQua = _repo.Search(keyword);
+            bool hasKeyword = !string.IsNullOrWhiteSpace(keyword);
+            bool hasCategory = !string.IsNullOrWhiteSpace(maDM) && !string.Equals(maDM, "ALL", StringComparison.OrdinalIgnoreCase);
 
-            if (!string.IsNullOrWhiteSpace(maDM) && !string.Equals(maDM, "ALL", StringComparison.OrdinalIgnoreCase))
+            if (hasCategory && !hasKeyword)
             {
-                ketQua = ketQua.Where(sp =>
-                    string.Equals(sp.MaDM, maDM.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+                return _xpathHelper.LocSanPhamTheoDanhMuc(maDM);
             }
 
-            return ketQua;
+            if (hasKeyword && !hasCategory)
+            {
+                // Thử tìm theo mã hoặc tên bằng XPath
+                SanPham theoMa = _xpathHelper.TimSanPhamTheoMa(keyword);
+                List<SanPham> theoTen = _xpathHelper.TimSanPhamTheoTen(keyword);
+                if (theoMa != null && !theoTen.Any(x => string.Equals(x.MaSP, theoMa.MaSP, StringComparison.OrdinalIgnoreCase)))
+                {
+                    theoTen.Insert(0, theoMa);
+                }
+                return theoTen;
+            }
+
+            if (hasCategory && hasKeyword)
+            {
+                string kw = keyword.Trim().ToLowerInvariant();
+                return _xpathHelper.LocSanPhamTheoDanhMuc(maDM)
+                    .Where(sp =>
+                        (!string.IsNullOrEmpty(sp.MaSP) && sp.MaSP.ToLowerInvariant().Contains(kw)) ||
+                        (!string.IsNullOrEmpty(sp.TenSP) && sp.TenSP.ToLowerInvariant().Contains(kw)))
+                    .ToList();
+            }
+
+            return _repo.GetAll();
         }
 
         public void Add(SanPham sanPham)

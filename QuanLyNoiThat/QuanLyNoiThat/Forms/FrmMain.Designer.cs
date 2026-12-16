@@ -11,6 +11,8 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnSanPham;
         private System.Windows.Forms.Button btnDanhMuc;
         private System.Windows.Forms.Button btnNhaCungCap;
+        private System.Windows.Forms.Button btnDonHang;
+        private System.Windows.Forms.Button btnKiemTraXml;
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblPageTitle;
@@ -32,6 +34,8 @@ namespace QuanLyNoiThat.Forms
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnDangXuat = new System.Windows.Forms.Button();
+            this.btnKiemTraXml = new System.Windows.Forms.Button();
+            this.btnDonHang = new System.Windows.Forms.Button();
             this.btnNhaCungCap = new System.Windows.Forms.Button();
             this.btnDanhMuc = new System.Windows.Forms.Button();
             this.btnSanPham = new System.Windows.Forms.Button();
@@ -54,6 +58,8 @@ namespace QuanLyNoiThat.Forms
             // pnlSidebar
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.pnlSidebar.Controls.Add(this.btnDangXuat);
+            this.pnlSidebar.Controls.Add(this.btnKiemTraXml);
+            this.pnlSidebar.Controls.Add(this.btnDonHang);
             this.pnlSidebar.Controls.Add(this.btnNhaCungCap);
             this.pnlSidebar.Controls.Add(this.btnDanhMuc);
             this.pnlSidebar.Controls.Add(this.btnSanPham);
@@ -158,6 +164,38 @@ namespace QuanLyNoiThat.Forms
             this.btnNhaCungCap.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnNhaCungCap.UseVisualStyleBackColor = false;
             this.btnNhaCungCap.Click += new System.EventHandler(this.btnNhaCungCap_Click);
+
+            // btnDonHang
+            this.btnDonHang.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnDonHang.FlatAppearance.BorderSize = 0;
+            this.btnDonHang.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDonHang.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnDonHang.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnDonHang.Location = new System.Drawing.Point(12, 302);
+            this.btnDonHang.Name = "btnDonHang";
+            this.btnDonHang.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnDonHang.Size = new System.Drawing.Size(206, 44);
+            this.btnDonHang.TabIndex = 5;
+            this.btnDonHang.Text = "Quản lý đơn hàng";
+            this.btnDonHang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnDonHang.UseVisualStyleBackColor = false;
+            this.btnDonHang.Click += new System.EventHandler(this.btnDonHang_Click);
+
+            // btnKiemTraXml
+            this.btnKiemTraXml.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnKiemTraXml.FlatAppearance.BorderSize = 0;
+            this.btnKiemTraXml.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKiemTraXml.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnKiemTraXml.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnKiemTraXml.Location = new System.Drawing.Point(12, 354);
+            this.btnKiemTraXml.Name = "btnKiemTraXml";
+            this.btnKiemTraXml.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnKiemTraXml.Size = new System.Drawing.Size(206, 44);
+            this.btnKiemTraXml.TabIndex = 6;
+            this.btnKiemTraXml.Text = "Kiểm tra dữ liệu XML";
+            this.btnKiemTraXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnKiemTraXml.UseVisualStyleBackColor = false;
+            this.btnKiemTraXml.Click += new System.EventHandler(this.btnKiemTraXml_Click);
 
             // btnDangXuat
             this.btnDangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));

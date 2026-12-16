@@ -102,6 +102,21 @@ namespace QuanLyNoiThat.Forms
             LoadUserControl(new UC_NhaCungCap());
         }
 
+        private void btnDonHang_Click(object sender, EventArgs e)
+        {
+            SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
+            string maTK = _taiKhoanHienTai != null ? _taiKhoanHienTai.MaTK : string.Empty;
+            LoadUserControl(new UC_DonHang(maTK));
+        }
+
+        private void btnKiemTraXml_Click(object sender, EventArgs e)
+        {
+            using (FrmKiemTraXml frm = new FrmKiemTraXml())
+            {
+                frm.ShowDialog(this);
+            }
+        }
+
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             DialogResult confirm = MessageBox.Show(
