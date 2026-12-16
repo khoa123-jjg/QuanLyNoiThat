@@ -1,3 +1,4 @@
+
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -5,17 +6,11 @@ using QuanLyNoiThat.Models;
 
 namespace QuanLyNoiThat.Forms
 {
-    /// <summary>
-    /// Form chính chứa Sidebar điều hướng, Header thông tin tài khoản và Panel nội dung.
-    /// </summary>
     public partial class FrmMain : Form
     {
         private readonly TaiKhoan _taiKhoanHienTai;
         private Button _activeButton;
 
-        /// <summary>
-        /// Đánh dấu người dùng bấm Đăng xuất để Program.cs mở lại FrmLogin.
-        /// </summary>
         public bool IsLogout { get; private set; }
 
         public FrmMain(TaiKhoan taiKhoan)
@@ -26,16 +21,71 @@ namespace QuanLyNoiThat.Forms
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai != null)
+            if (_taiKhoanHienTai == null)
             {
-                lblUserName.Text = _taiKhoanHienTai.HoTen;
-                lblUserRole.Text = "Vai trò: " + _taiKhoanHienTai.VaiTro;
+                MessageBox.Show("Không xác định được tài khoản đăng nhập.");
+                Close();
+                return;
             }
 
-            // Mặc định mở màn hình Tổng quan khi vào hệ thống
-            ShowDashboard();
+            lblUserName.Text = _taiKhoanHienTai.HoTen;
+            lblUserRole.Text = "Vai trò: " + _taiKhoanHienTai.VaiTro;
+
+            PhanQuyenTheoVaiTro();
         }
-        //Đổi màu sach và font chữ của button khi click vào
+
+        private void PhanQuyenTheoVaiTro()
+        {
+            string vaiTro = (_taiKhoanHienTai.VaiTro ?? "").Trim();
+
+            // Admin
+            if (vaiTro.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                btnDashboard.Visible = true;
+                btnSanPham.Visible = true;
+                btnDanhMuc.Visible = true;
+                btnNhaCungCap.Visible = true;
+                btnDonHang.Visible = true;
+                btnKiemTraXml.Visible = true;
+
+                ShowDashboard();
+                return;
+            }
+
+            // Nhân viên kho
+            if (vaiTro.Equals("NhanVien", StringComparison.OrdinalIgnoreCase))
+            {
+                btnDashboard.Visible = false;
+                btnSanPham.Visible = false;
+                btnDanhMuc.Visible = false;
+                btnNhaCungCap.Visible = false;
+                btnDonHang.Visible = true;
+                btnKiemTraXml.Visible = false;
+
+                SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
+                string maTK = _taiKhoanHienTai.MaTK;
+                LoadUserControl(new UC_DonHang(maTK));
+                return;
+            }
+
+            // Khách hàng sẽ được mở giao diện mua sắm riêng.
+            if (vaiTro.Equals("KhachHang", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show(
+                    "Giao diện khách hàng sẽ được xây dựng ở chức năng tiếp theo.",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                IsLogout = false;
+                Close();
+                return;
+            }
+
+            MessageBox.Show("Vai trò tài khoản không hợp lệ.");
+            Close();
+        }
+
         private void SetActiveMenu(Button button, string title)
         {
             if (_activeButton != null)
@@ -52,9 +102,6 @@ namespace QuanLyNoiThat.Forms
             lblPageTitle.Text = title;
         }
 
-        /// <summary>
-        /// Nạp một UserControl vào Panel nội dung chính.
-        /// </summary>
         private void LoadUserControl(UserControl uc)
         {
             pnlContent.Controls.Clear();
@@ -62,55 +109,66 @@ namespace QuanLyNoiThat.Forms
             pnlContent.Controls.Add(uc);
         }
 
-        /// <summary>
-        /// Nạp FrmDashboard nhúng vào Panel nội dung chính.
-        /// </summary>
         private void ShowDashboard()
         {
             SetActiveMenu(btnDashboard, "Tổng quan hệ thống");
             pnlContent.Controls.Clear();
+
             FrmDashboard frm = new FrmDashboard
             {
                 TopLevel = false,
                 FormBorderStyle = FormBorderStyle.None,
                 Dock = DockStyle.Fill
             };
+
             pnlContent.Controls.Add(frm);
             frm.Show();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            ShowDashboard();
+            if (_taiKhoanHienTai.VaiTro == "Admin")
+                ShowDashboard();
         }
 
         private void btnSanPham_Click(object sender, EventArgs e)
         {
+            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+
             SetActiveMenu(btnSanPham, "Quản lý sản phẩm nội thất");
             LoadUserControl(new UC_SanPham());
         }
 
         private void btnDanhMuc_Click(object sender, EventArgs e)
         {
+            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+
             SetActiveMenu(btnDanhMuc, "Quản lý danh mục sản phẩm");
             LoadUserControl(new UC_DanhMuc());
         }
 
         private void btnNhaCungCap_Click(object sender, EventArgs e)
         {
+            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+
             SetActiveMenu(btnNhaCungCap, "Quản lý nhà cung cấp");
             LoadUserControl(new UC_NhaCungCap());
         }
 
         private void btnDonHang_Click(object sender, EventArgs e)
         {
+            if (_taiKhoanHienTai.VaiTro != "Admin" &&
+                _taiKhoanHienTai.VaiTro != "NhanVien")
+                return;
+
             SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
-            string maTK = _taiKhoanHienTai != null ? _taiKhoanHienTai.MaTK : string.Empty;
-            LoadUserControl(new UC_DonHang(maTK));
+            LoadUserControl(new UC_DonHang(_taiKhoanHienTai.MaTK));
         }
 
         private void btnKiemTraXml_Click(object sender, EventArgs e)
         {
+            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+
             using (FrmKiemTraXml frm = new FrmKiemTraXml())
             {
                 frm.ShowDialog(this);
@@ -128,7 +186,7 @@ namespace QuanLyNoiThat.Forms
             if (confirm == DialogResult.Yes)
             {
                 IsLogout = true;
-                this.Close();
+                Close();
             }
         }
     }

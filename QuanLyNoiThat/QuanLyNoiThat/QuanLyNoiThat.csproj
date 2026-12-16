@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -47,9 +48,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataAccess\DanhMucRepository.cs" />
+    <Compile Include="DataAccess\DanhMucSqlRepository.cs" />
+    <Compile Include="DataAccess\DashboardSqlRepository.cs" />
+    <Compile Include="DataAccess\DatabaseConnectionTest.cs" />
     <Compile Include="DataAccess\DonHangRepository.cs" />
+    <Compile Include="DataAccess\DonHangSqlRepository.cs" />
     <Compile Include="DataAccess\NhaCungCapRepository.cs" />
+    <Compile Include="DataAccess\NhaCungCapSqlRepository.cs" />
     <Compile Include="DataAccess\SanPhamRepository.cs" />
+    <Compile Include="DataAccess\SanPhamSqlRepository.cs" />
+    <Compile Include="DataAccess\SqlConnectionFactory.cs" />
     <Compile Include="DataAccess\TaiKhoanRepository.cs" />
     <Compile Include="DataAccess\XmlHelper.cs" />
     <Compile Include="DataAccess\XmlXPathHelper.cs" />
@@ -158,6 +166,11 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Images\ban_lam_viec_u.jpg" />
+    <Content Include="Images\ban_tra_da.jpg" />
+    <Content Include="Images\bo_ban_an_6_ghe.jpg" />
+    <Content Include="Images\giuong_xoan_dao.jpg" />
+    <Content Include="Images\sofa_go_soi.jpg" />
     <Content Include="XMLData\DanhMuc.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -183,5 +196,6 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

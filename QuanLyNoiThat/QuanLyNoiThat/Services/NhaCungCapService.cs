@@ -1,22 +1,26 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using QuanLyNoiThat.DataAccess;
 using QuanLyNoiThat.Models;
 
 namespace QuanLyNoiThat.Services
 {
     /// <summary>
-    /// Xử lý nghiệp vụ quản lý nhà cung cấp.
+    /// Xử lý nghiệp vụ quản lý nhà cung cấp bằng SQL Server.
     /// </summary>
     public class NhaCungCapService
     {
-        private readonly NhaCungCapRepository _repo = new NhaCungCapRepository();
-        private readonly SanPhamRepository _sanPhamRepo = new SanPhamRepository();
+        private readonly NhaCungCapSqlRepository _repo =
+            new NhaCungCapSqlRepository();
 
         public List<NhaCungCap> GetAll()
         {
             return _repo.GetAll();
+        }
+
+        public NhaCungCap GetById(string maNCC)
+        {
+            return _repo.GetById(maNCC);
         }
 
         public List<NhaCungCap> Search(string keyword)
@@ -35,25 +39,26 @@ namespace QuanLyNoiThat.Services
         }
 
         /// <summary>
-        /// Xóa nhà cung cấp sau khi kiểm tra không còn sản phẩm nào đang liên kết.
+        /// Chỉ xóa nhà cung cấp khi không có sản phẩm sử dụng.
         /// </summary>
         public void Delete(string maNCC)
         {
             if (string.IsNullOrWhiteSpace(maNCC))
             {
-                throw new ArgumentException("Vui lòng chọn nhà cung cấp cần xóa.");
+                throw new ArgumentException(
+                    "Vui lòng chọn nhà cung cấp cần xóa.");
             }
 
-            bool dangSuDung = _sanPhamRepo.GetAll().Any(sp =>
-                string.Equals(sp.MaNCC, maNCC.Trim(), StringComparison.OrdinalIgnoreCase));
+            string maCanXoa = maNCC.Trim();
 
-            if (dangSuDung)
+            if (_repo.HasProducts(maCanXoa))
             {
                 throw new InvalidOperationException(
-                    "Không thể xóa nhà cung cấp này vì đang có sản phẩm thuộc nhà cung cấp.");
+                    "Không thể xóa nhà cung cấp này vì đang có " +
+                    "sản phẩm thuộc nhà cung cấp.");
             }
 
-            _repo.Delete(maNCC);
+            _repo.Delete(maCanXoa);
         }
     }
 }
