@@ -13,6 +13,7 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnNhaCungCap;
         private System.Windows.Forms.Button btnDonHang;
         private System.Windows.Forms.Button btnKiemTraXml;
+        private System.Windows.Forms.Button btnQuanLyXml;
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblPageTitle;
@@ -34,6 +35,7 @@ namespace QuanLyNoiThat.Forms
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnDangXuat = new System.Windows.Forms.Button();
+            this.btnQuanLyXml = new System.Windows.Forms.Button();
             this.btnKiemTraXml = new System.Windows.Forms.Button();
             this.btnDonHang = new System.Windows.Forms.Button();
             this.btnNhaCungCap = new System.Windows.Forms.Button();
@@ -58,6 +60,7 @@ namespace QuanLyNoiThat.Forms
             // pnlSidebar
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.pnlSidebar.Controls.Add(this.btnDangXuat);
+            this.pnlSidebar.Controls.Add(this.btnQuanLyXml);
             this.pnlSidebar.Controls.Add(this.btnKiemTraXml);
             this.pnlSidebar.Controls.Add(this.btnDonHang);
             this.pnlSidebar.Controls.Add(this.btnNhaCungCap);
@@ -196,6 +199,22 @@ namespace QuanLyNoiThat.Forms
             this.btnKiemTraXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnKiemTraXml.UseVisualStyleBackColor = false;
             this.btnKiemTraXml.Click += new System.EventHandler(this.btnKiemTraXml_Click);
+
+            // btnQuanLyXml
+            this.btnQuanLyXml.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnQuanLyXml.FlatAppearance.BorderSize = 0;
+            this.btnQuanLyXml.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnQuanLyXml.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnQuanLyXml.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnQuanLyXml.Location = new System.Drawing.Point(12, 406);
+            this.btnQuanLyXml.Name = "btnQuanLyXml";
+            this.btnQuanLyXml.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnQuanLyXml.Size = new System.Drawing.Size(206, 44);
+            this.btnQuanLyXml.TabIndex = 7;
+            this.btnQuanLyXml.Text = "Nhập / Xuất XML";
+            this.btnQuanLyXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnQuanLyXml.UseVisualStyleBackColor = false;
+            this.btnQuanLyXml.Click += new System.EventHandler(this.btnQuanLyXml_Click);
 
             // btnDangXuat
             this.btnDangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
