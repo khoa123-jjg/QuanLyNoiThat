@@ -298,30 +298,182 @@ namespace QuanLyNoiThat.DataAccess
         }
 
         /// <summary>
-        /// Khách hàng cập nhật trạng thái đơn hàng của chính mình khi thỏa trạng thái hiện tại.
+        /// Khách hàng cập nhật trạng thái đơn hàng của chính mình và ghi lịch sử trong cùng SqlTransaction.
         /// </summary>
-        public bool UpdateTrangThaiByCustomer(string maDH, string maTK, string expectedStatus, string newStatus)
+        public bool UpdateTrangThaiByCustomer(
+            string maDH, string maTK, string expectedStatus, string newStatus, string ghiChu = "")
         {
+            using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
+            {
+                conn.Open();
+                using (SqlTransaction tran = conn.BeginTransaction())
+                {
+                    try
+                    {
+                        const string updateSql = @"
+                            UPDATE dbo.DonHang WITH (UPDLOCK, HOLDLOCK)
+                            SET TrangThai = @NewStatus
+                            WHERE MaDH = @MaDH AND MaTK = @MaTK AND TrangThai = @ExpectedStatus";
+
+                        int rows;
+                        using (SqlCommand cmd = new SqlCommand(updateSql, conn, tran))
+                        {
+                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH.Trim();
+                            cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value = maTK.Trim();
+                            cmd.Parameters.Add("@ExpectedStatus", SqlDbType.NVarChar, 30).Value = expectedStatus;
+                            cmd.Parameters.Add("@NewStatus", SqlDbType.NVarChar, 30).Value = newStatus;
+                            rows = cmd.ExecuteNonQuery();
+                        }
+
+                        if (rows == 0)
+                        {
+                            tran.Rollback();
+                            return false;
+                        }
+
+                        InsertStatusHistory(conn, tran, maDH.Trim(), expectedStatus, newStatus, maTK.Trim(), ghiChu);
+                        tran.Commit();
+                        return true;
+                    }
+                    catch
+                    {
+                        tran.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Lấy danh sách đơn hàng mà nhân viên kho được phép tiếp nhận (DaXacNhan, DangChuanBi).
+        /// </summary>
+        public List<DonHang> GetOrdersForWarehouse()
+        {
+            List<DonHang> result = new List<DonHang>();
+
+            using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand(
+                SelectSql + " WHERE TrangThai IN (N'DaXacNhan', N'DangChuanBi') ORDER BY NgayDat DESC", conn))
+            {
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                        result.Add(MapOrder(reader));
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Lấy lịch sử thay đổi trạng thái của một đơn hàng (JOIN với TaiKhoan để lấy tên người thực hiện).
+        /// </summary>
+        public List<LichSuTrangThaiDonHang> GetStatusHistory(string maDH)
+        {
+            List<LichSuTrangThaiDonHang> result = new List<LichSuTrangThaiDonHang>();
+            if (string.IsNullOrWhiteSpace(maDH))
+                return result;
+
             const string sql = @"
-                UPDATE dbo.DonHang
-                SET TrangThai = @NewStatus
-                WHERE MaDH = @MaDH AND MaTK = @MaTK AND TrangThai = @ExpectedStatus";
+                SELECT ls.MaLichSu, ls.MaDH, ls.TrangThaiCu, ls.TrangThaiMoi,
+                       ls.MaTKThucHien, ISNULL(tk.HoTen, N'Hệ thống') AS TenNguoiThucHien,
+                       ls.ThoiGian, ls.GhiChu
+                FROM dbo.LichSuTrangThaiDonHang ls
+                LEFT JOIN dbo.TaiKhoan tk ON tk.MaTK = ls.MaTKThucHien
+                WHERE ls.MaDH = @MaDH
+                ORDER BY ls.ThoiGian ASC, ls.MaLichSu ASC";
 
             using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH.Trim();
-                cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value = maTK.Trim();
-                cmd.Parameters.Add("@ExpectedStatus", SqlDbType.NVarChar, 30).Value = expectedStatus;
-                cmd.Parameters.Add("@NewStatus", SqlDbType.NVarChar, 30).Value = newStatus;
-
                 conn.Open();
-                return cmd.ExecuteNonQuery() > 0;
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        result.Add(new LichSuTrangThaiDonHang
+                        {
+                            MaLichSu = Convert.ToInt64(reader["MaLichSu"]),
+                            MaDH = reader["MaDH"].ToString(),
+                            TrangThaiCu = reader["TrangThaiCu"] == DBNull.Value ? "-" : reader["TrangThaiCu"].ToString(),
+                            TrangThaiMoi = reader["TrangThaiMoi"].ToString(),
+                            MaTKThucHien = reader["MaTKThucHien"] == DBNull.Value ? "" : reader["MaTKThucHien"].ToString(),
+                            TenNguoiThucHien = reader["TenNguoiThucHien"].ToString(),
+                            ThoiGian = Convert.ToDateTime(reader["ThoiGian"]),
+                            GhiChu = reader["GhiChu"] == DBNull.Value ? "" : reader["GhiChu"].ToString()
+                        });
+                    }
+                }
             }
+
+            return result;
         }
 
+        /// <summary>
+        /// Admin xác nhận đơn hàng (ChoXacNhan -> DaXacNhan).
+        /// Tuyệt đối KHÔNG trừ tồn kho tại bước này; chỉ cập nhật trạng thái và ghi lịch sử trong SqlTransaction.
+        /// </summary>
         public void ConfirmOrder(string maDH, string maTKThucHien)
         {
+            TransitionOrderStatusWithHistory(
+                maDH,
+                new[] { "ChoXacNhan" },
+                "DaXacNhan",
+                maTKThucHien,
+                "Admin xác nhận đơn hàng",
+                "Chỉ xác nhận được đơn hàng đang ở trạng thái ChoXacNhan.");
+        }
+
+        /// <summary>
+        /// Admin từ chối đơn hàng (ChoXacNhan -> TuChoi) và ghi lịch sử.
+        /// </summary>
+        public void RejectOrder(string maDH, string maTKThucHien, string lyDo)
+        {
+            string ghiChu = string.IsNullOrWhiteSpace(lyDo)
+                ? "Admin từ chối đơn hàng"
+                : "Từ chối: " + lyDo.Trim();
+
+            TransitionOrderStatusWithHistory(
+                maDH,
+                new[] { "ChoXacNhan" },
+                "TuChoi",
+                maTKThucHien,
+                ghiChu,
+                "Chỉ từ chối được đơn hàng đang ở trạng thái ChoXacNhan.");
+        }
+
+        /// <summary>
+        /// Admin hủy đơn hàng (chỉ cho phép khi đang ChoXacNhan hoặc DaXacNhan) và ghi lịch sử.
+        /// </summary>
+        public void CancelOrderByAdmin(string maDH, string maTKThucHien, string lyDo)
+        {
+            string ghiChu = string.IsNullOrWhiteSpace(lyDo)
+                ? "Admin hủy đơn hàng"
+                : "Hủy đơn: " + lyDo.Trim();
+
+            TransitionOrderStatusWithHistory(
+                maDH,
+                new[] { "ChoXacNhan", "DaXacNhan" },
+                "DaHuy",
+                maTKThucHien,
+                ghiChu,
+                "Không thể hủy đơn hàng đã bắt đầu chuẩn bị, đã xuất kho, đã hoàn thành hoặc đã kết thúc.");
+        }
+
+        private void TransitionOrderStatusWithHistory(
+            string maDH,
+            string[] allowedCurrentStatuses,
+            string newStatus,
+            string maTKThucHien,
+            string ghiChu,
+            string invalidStatusMessage)
+        {
+            if (string.IsNullOrWhiteSpace(maDH))
+                throw new ArgumentException("Mã đơn hàng không được để trống.");
+
             using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
             {
                 conn.Open();
@@ -331,11 +483,12 @@ namespace QuanLyNoiThat.DataAccess
                     {
                         string currentStatus;
 
+                        // Khóa bản ghi để tránh 2 người thao tác đồng thời
                         using (SqlCommand cmd = new SqlCommand(
-                            "SELECT TrangThai FROM dbo.DonHang WITH (UPDLOCK, HOLDLOCK) WHERE MaDH=@MaDH",
+                            "SELECT TrangThai FROM dbo.DonHang WITH (UPDLOCK, HOLDLOCK) WHERE MaDH = @MaDH",
                             conn, tran))
                         {
-                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH;
+                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH.Trim();
                             object value = cmd.ExecuteScalar();
 
                             if (value == null)
@@ -344,76 +497,24 @@ namespace QuanLyNoiThat.DataAccess
                             currentStatus = value.ToString();
                         }
 
-                        if (currentStatus != "ChoXacNhan")
+                        if (!allowedCurrentStatuses.Contains(currentStatus))
                             throw new InvalidOperationException(
-                                "Chỉ xác nhận được đơn hàng đang ở trạng thái Chờ xác nhận.");
-
-                        const string detailsSql = @"
-                            SELECT MaSP, SoLuong
-                            FROM dbo.ChiTietDonHang
-                            WHERE MaDH=@MaDH";
-
-                        List<KeyValuePair<string, int>> details =
-                            new List<KeyValuePair<string, int>>();
-
-                        using (SqlCommand cmd = new SqlCommand(detailsSql, conn, tran))
-                        {
-                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH;
-                            using (SqlDataReader reader = cmd.ExecuteReader())
-                            {
-                                while (reader.Read())
-                                {
-                                    details.Add(new KeyValuePair<string, int>(
-                                        reader["MaSP"].ToString(),
-                                        Convert.ToInt32(reader["SoLuong"])));
-                                }
-                            }
-                        }
-
-                        if (details.Count == 0)
-                            throw new InvalidOperationException("Đơn hàng chưa có sản phẩm.");
-
-                        foreach (var item in details)
-                        {
-                            const string updateStock = @"
-                                UPDATE dbo.SanPham
-                                SET SoLuongTon = SoLuongTon - @SoLuong
-                                WHERE MaSP = @MaSP AND SoLuongTon >= @SoLuong";
-
-                            using (SqlCommand cmd = new SqlCommand(updateStock, conn, tran))
-                            {
-                                cmd.Parameters.Add("@MaSP", SqlDbType.NVarChar, 20).Value = item.Key;
-                                cmd.Parameters.Add("@SoLuong", SqlDbType.Int).Value = item.Value;
-
-                                if (cmd.ExecuteNonQuery() == 0)
-                                    throw new InvalidOperationException(
-                                        "Sản phẩm " + item.Key + " không tồn tại hoặc không đủ tồn kho.");
-                            }
-                        }
+                                invalidStatusMessage + " (Trạng thái hiện tại: " + currentStatus + ")");
 
                         using (SqlCommand cmd = new SqlCommand(@"
                             UPDATE dbo.DonHang
-                            SET TrangThai=N'DaXacNhan'
-                            WHERE MaDH=@MaDH AND TrangThai=N'ChoXacNhan'", conn, tran))
+                            SET TrangThai = @NewStatus
+                            WHERE MaDH = @MaDH AND TrangThai = @CurrentStatus", conn, tran))
                         {
-                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH;
+                            cmd.Parameters.Add("@NewStatus", SqlDbType.NVarChar, 30).Value = newStatus;
+                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH.Trim();
+                            cmd.Parameters.Add("@CurrentStatus", SqlDbType.NVarChar, 30).Value = currentStatus;
+
                             if (cmd.ExecuteNonQuery() == 0)
                                 throw new InvalidOperationException("Không thể cập nhật trạng thái đơn hàng.");
                         }
 
-                        using (SqlCommand cmd = new SqlCommand(@"
-                            INSERT INTO dbo.LichSuTrangThaiDonHang
-                            (MaDH, TrangThaiCu, TrangThaiMoi, MaTKThucHien, GhiChu)
-                            VALUES (@MaDH, N'ChoXacNhan', N'DaXacNhan', @MaTK, N'Xác nhận đơn hàng')",
-                            conn, tran))
-                        {
-                            cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH;
-                            cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value =
-                                string.IsNullOrWhiteSpace(maTKThucHien)
-                                ? (object)DBNull.Value : maTKThucHien;
-                            cmd.ExecuteNonQuery();
-                        }
-
+                        InsertStatusHistory(conn, tran, maDH.Trim(), currentStatus, newStatus, maTKThucHien, ghiChu);
                         tran.Commit();
                     }
                     catch
@@ -422,6 +523,35 @@ namespace QuanLyNoiThat.DataAccess
                         throw;
                     }
                 }
+            }
+        }
+
+        private static void InsertStatusHistory(
+            SqlConnection conn,
+            SqlTransaction tran,
+            string maDH,
+            string trangThaiCu,
+            string trangThaiMoi,
+            string maTKThucHien,
+            string ghiChu)
+        {
+            const string sql = @"
+                INSERT INTO dbo.LichSuTrangThaiDonHang
+                (MaDH, TrangThaiCu, TrangThaiMoi, MaTKThucHien, GhiChu)
+                VALUES (@MaDH, @TrangThaiCu, @TrangThaiMoi, @MaTK, @GhiChu)";
+
+            using (SqlCommand cmd = new SqlCommand(sql, conn, tran))
+            {
+                cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH;
+                cmd.Parameters.Add("@TrangThaiCu", SqlDbType.NVarChar, 30).Value =
+                    string.IsNullOrWhiteSpace(trangThaiCu) ? (object)DBNull.Value : trangThaiCu;
+                cmd.Parameters.Add("@TrangThaiMoi", SqlDbType.NVarChar, 30).Value = trangThaiMoi;
+                cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value =
+                    string.IsNullOrWhiteSpace(maTKThucHien) ? (object)DBNull.Value : maTKThucHien.Trim();
+                cmd.Parameters.Add("@GhiChu", SqlDbType.NVarChar, 500).Value =
+                    string.IsNullOrWhiteSpace(ghiChu) ? (object)DBNull.Value : ghiChu.Trim();
+
+                cmd.ExecuteNonQuery();
             }
         }
 

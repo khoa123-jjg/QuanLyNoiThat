@@ -311,7 +311,7 @@ namespace QuanLyNoiThat.Services
             }
 
             bool ok = _donHangRepo.UpdateTrangThaiByCustomer(
-                dh.MaDH, maTK, DonHangService.TrangThaiChoXacNhan, DonHangService.TrangThaiDaHuy);
+                dh.MaDH, maTK, DonHangService.TrangThaiChoXacNhan, DonHangService.TrangThaiDaHuy, "Khách hàng hủy đơn");
 
             if (!ok)
             {
@@ -320,20 +320,20 @@ namespace QuanLyNoiThat.Services
         }
 
         /// <summary>
-        /// Khách hàng xác nhận đã nhận hàng (chỉ cho phép khi đơn đã được xác nhận/giao, tức DaXacNhan).
+        /// Khách hàng xác nhận đã nhận hàng (chỉ cho phép khi đơn đã xuất kho: DaXuatKho -> HoanThanh).
         /// </summary>
         public void ConfirmReceived(string maDH, string maTK)
         {
             DonHang dh = GetMyOrderDetail(maDH, maTK);
 
-            if (!string.Equals(dh.TrangThai, DonHangService.TrangThaiDaXacNhan, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(dh.TrangThai, DonHangService.TrangThaiDaXuatKho, StringComparison.OrdinalIgnoreCase))
             {
                 throw new InvalidOperationException(
-                    "Chỉ có thể xác nhận đã nhận hàng khi đơn đang ở trạng thái Đã xác nhận (DaXacNhan).");
+                    "Chỉ có thể xác nhận đã nhận hàng khi đơn đang ở trạng thái Đã xuất kho (DaXuatKho).");
             }
 
             bool ok = _donHangRepo.UpdateTrangThaiByCustomer(
-                dh.MaDH, maTK, DonHangService.TrangThaiDaXacNhan, "HoanThanh");
+                dh.MaDH, maTK, DonHangService.TrangThaiDaXuatKho, DonHangService.TrangThaiHoanThanh, "Khách hàng xác nhận đã nhận hàng");
 
             if (!ok)
             {

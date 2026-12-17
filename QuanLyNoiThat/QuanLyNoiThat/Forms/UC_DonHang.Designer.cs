@@ -8,6 +8,8 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnTaoMoi;
         private System.Windows.Forms.Button btnXemChiTiet;
         private System.Windows.Forms.Button btnXacNhanDon;
+        private System.Windows.Forms.Button btnTuChoi;
+        private System.Windows.Forms.Button btnHuyDon;
         private System.Windows.Forms.Panel pnlFilter;
         private System.Windows.Forms.TextBox txtTimMaDH;
         private System.Windows.Forms.Button btnTimKiem;
@@ -28,6 +30,8 @@ namespace QuanLyNoiThat.Forms
         private void InitializeComponent()
         {
             this.pnlTop = new System.Windows.Forms.Panel();
+            this.btnHuyDon = new System.Windows.Forms.Button();
+            this.btnTuChoi = new System.Windows.Forms.Button();
             this.btnXacNhanDon = new System.Windows.Forms.Button();
             this.btnXemChiTiet = new System.Windows.Forms.Button();
             this.btnTaoMoi = new System.Windows.Forms.Button();
@@ -46,6 +50,8 @@ namespace QuanLyNoiThat.Forms
 
             // pnlTop
             this.pnlTop.BackColor = System.Drawing.Color.White;
+            this.pnlTop.Controls.Add(this.btnHuyDon);
+            this.pnlTop.Controls.Add(this.btnTuChoi);
             this.pnlTop.Controls.Add(this.btnXacNhanDon);
             this.pnlTop.Controls.Add(this.btnXemChiTiet);
             this.pnlTop.Controls.Add(this.btnTaoMoi);
@@ -77,23 +83,47 @@ namespace QuanLyNoiThat.Forms
             this.btnXemChiTiet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXemChiTiet.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnXemChiTiet.ForeColor = System.Drawing.Color.White;
-            this.btnXemChiTiet.Location = new System.Drawing.Point(702, 14);
-            this.btnXemChiTiet.Size = new System.Drawing.Size(130, 36);
+            this.btnXemChiTiet.Location = new System.Drawing.Point(435, 14);
+            this.btnXemChiTiet.Size = new System.Drawing.Size(120, 36);
             this.btnXemChiTiet.Text = "Xem chi tiết";
             this.btnXemChiTiet.UseVisualStyleBackColor = false;
             this.btnXemChiTiet.Click += new System.EventHandler(this.btnXemChiTiet_Click);
 
             this.btnXacNhanDon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnXacNhanDon.BackColor = System.Drawing.Color.FromArgb(249, 115, 22);
+            this.btnXacNhanDon.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
             this.btnXacNhanDon.FlatAppearance.BorderSize = 0;
             this.btnXacNhanDon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnXacNhanDon.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnXacNhanDon.ForeColor = System.Drawing.Color.White;
-            this.btnXacNhanDon.Location = new System.Drawing.Point(844, 14);
-            this.btnXacNhanDon.Size = new System.Drawing.Size(158, 36);
-            this.btnXacNhanDon.Text = "Xác nhận đơn hàng";
+            this.btnXacNhanDon.Location = new System.Drawing.Point(565, 14);
+            this.btnXacNhanDon.Size = new System.Drawing.Size(130, 36);
+            this.btnXacNhanDon.Text = "Xác nhận đơn";
             this.btnXacNhanDon.UseVisualStyleBackColor = false;
             this.btnXacNhanDon.Click += new System.EventHandler(this.btnXacNhanDon_Click);
+
+            this.btnTuChoi.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnTuChoi.BackColor = System.Drawing.Color.FromArgb(249, 115, 22);
+            this.btnTuChoi.FlatAppearance.BorderSize = 0;
+            this.btnTuChoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTuChoi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnTuChoi.ForeColor = System.Drawing.Color.White;
+            this.btnTuChoi.Location = new System.Drawing.Point(705, 14);
+            this.btnTuChoi.Size = new System.Drawing.Size(120, 36);
+            this.btnTuChoi.Text = "Từ chối đơn";
+            this.btnTuChoi.UseVisualStyleBackColor = false;
+            this.btnTuChoi.Click += new System.EventHandler(this.btnTuChoi_Click);
+
+            this.btnHuyDon.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnHuyDon.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            this.btnHuyDon.FlatAppearance.BorderSize = 0;
+            this.btnHuyDon.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHuyDon.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnHuyDon.ForeColor = System.Drawing.Color.White;
+            this.btnHuyDon.Location = new System.Drawing.Point(835, 14);
+            this.btnHuyDon.Size = new System.Drawing.Size(165, 36);
+            this.btnHuyDon.Text = "Hủy đơn hàng";
+            this.btnHuyDon.UseVisualStyleBackColor = false;
+            this.btnHuyDon.Click += new System.EventHandler(this.btnHuyDon_Click);
 
             // pnlFilter
             this.pnlFilter.BackColor = System.Drawing.Color.White;

@@ -12,13 +12,39 @@ namespace QuanLyNoiThat.Services
         // Phải khớp với CHECK constraint trong SQL Server.
         public const string TrangThaiChoXacNhan = "ChoXacNhan";
         public const string TrangThaiDaXacNhan = "DaXacNhan";
+        public const string TrangThaiDangChuanBi = "DangChuanBi";
+        public const string TrangThaiDaXuatKho = "DaXuatKho";
+        public const string TrangThaiHoanThanh = "HoanThanh";
         public const string TrangThaiDaHuy = "DaHuy";
+        public const string TrangThaiTuChoi = "TuChoi";
 
         private readonly DonHangSqlRepository _donHangRepo =
             new DonHangSqlRepository();
 
         private readonly SanPhamSqlRepository _sanPhamRepo =
             new SanPhamSqlRepository();
+
+        private readonly TaiKhoanSqlRepository _taiKhoanRepo =
+            new TaiKhoanSqlRepository();
+
+        /// <summary>
+        /// Lấy danh sách đơn hàng phù hợp theo vai trò (Admin: tất cả; NhanVien: đơn được phép tiếp nhận).
+        /// </summary>
+        public List<DonHang> GetOrdersForRole(string vaiTro)
+        {
+            if (string.Equals(vaiTro, "Admin", StringComparison.OrdinalIgnoreCase))
+                return _donHangRepo.GetAll();
+
+            if (string.Equals(vaiTro, "NhanVien", StringComparison.OrdinalIgnoreCase))
+                return _donHangRepo.GetOrdersForWarehouse();
+
+            throw new UnauthorizedAccessException("Vai trò không có quyền xem danh sách đơn hàng.");
+        }
+
+        public List<LichSuTrangThaiDonHang> GetStatusHistory(string maDH)
+        {
+            return _donHangRepo.GetStatusHistory(maDH);
+        }
 
         public List<DonHang> GetAll()
         {
@@ -115,12 +141,53 @@ namespace QuanLyNoiThat.Services
             _donHangRepo.Add(donHang);
         }
 
-        public void XacNhanDonHang(string maDH)
+        private void VerifyAdmin(string maTKThucHien)
         {
+            if (string.IsNullOrWhiteSpace(maTKThucHien))
+                throw new UnauthorizedAccessException("Không xác định được tài khoản thực hiện.");
+
+            TaiKhoan tk = _taiKhoanRepo.GetById(maTKThucHien.Trim());
+            if (tk == null || !tk.TrangThai)
+                throw new UnauthorizedAccessException("Tài khoản thực hiện không tồn tại hoặc đang bị khóa.");
+
+            if (!string.Equals(tk.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase))
+                throw new UnauthorizedAccessException("Chỉ tài khoản Admin mới có quyền thực hiện thao tác này.");
+        }
+
+        public void XacNhanDonHang(string maDH, string maTKThucHien)
+        {
+            VerifyAdmin(maTKThucHien);
+
             if (string.IsNullOrWhiteSpace(maDH))
                 throw new ArgumentException("Vui lòng chọn đơn hàng cần xác nhận.");
 
-            _donHangRepo.ConfirmOrder(maDH.Trim(), "");
+            _donHangRepo.ConfirmOrder(maDH.Trim(), maTKThucHien.Trim());
+        }
+
+        public void TuChoiDonHang(string maDH, string maTKThucHien, string lyDo)
+        {
+            VerifyAdmin(maTKThucHien);
+
+            if (string.IsNullOrWhiteSpace(maDH))
+                throw new ArgumentException("Vui lòng chọn đơn hàng cần từ chối.");
+
+            if (string.IsNullOrWhiteSpace(lyDo))
+                throw new ArgumentException("Vui lòng nhập lý do từ chối đơn hàng.");
+
+            _donHangRepo.RejectOrder(maDH.Trim(), maTKThucHien.Trim(), lyDo.Trim());
+        }
+
+        public void HuyDonHangAdmin(string maDH, string maTKThucHien, string lyDo)
+        {
+            VerifyAdmin(maTKThucHien);
+
+            if (string.IsNullOrWhiteSpace(maDH))
+                throw new ArgumentException("Vui lòng chọn đơn hàng cần hủy.");
+
+            if (string.IsNullOrWhiteSpace(lyDo))
+                throw new ArgumentException("Vui lòng nhập lý do hủy đơn hàng.");
+
+            _donHangRepo.CancelOrderByAdmin(maDH.Trim(), maTKThucHien.Trim(), lyDo.Trim());
         }
     }
 }

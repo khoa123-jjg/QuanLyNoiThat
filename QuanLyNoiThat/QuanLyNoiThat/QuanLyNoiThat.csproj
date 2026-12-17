@@ -150,6 +150,7 @@
     <Compile Include="Models\ChiTietDonHang.cs" />
     <Compile Include="Models\DanhMuc.cs" />
     <Compile Include="Models\DonHang.cs" />
+    <Compile Include="Models\LichSuTrangThaiDonHang.cs" />
     <Compile Include="Models\NhaCungCap.cs" />
     <Compile Include="Models\PhieuNhap.cs" />
     <Compile Include="Models\SanPham.cs" />

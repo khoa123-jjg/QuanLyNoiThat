@@ -72,7 +72,7 @@ namespace QuanLyNoiThat.Forms
                 SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
 
                 LoadUserControl(
-                    new UC_DonHang(_taiKhoanHienTai.MaTK));
+                    new UC_DonHang(_taiKhoanHienTai.MaTK, _taiKhoanHienTai.VaiTro));
 
                 return;
             }
@@ -205,7 +205,7 @@ namespace QuanLyNoiThat.Forms
             SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
 
             LoadUserControl(
-                new UC_DonHang(_taiKhoanHienTai.MaTK));
+                new UC_DonHang(_taiKhoanHienTai.MaTK, _taiKhoanHienTai.VaiTro));
         }
 
         private void btnKiemTraXml_Click(object sender, EventArgs e)
