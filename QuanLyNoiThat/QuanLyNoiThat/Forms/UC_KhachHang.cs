@@ -18,6 +18,7 @@ namespace QuanLyNoiThat.Forms
         private readonly KhachHangService _khService = new KhachHangService();
         private readonly SanPhamService _spService = new SanPhamService();
         private bool _isLoadingFilter = false;
+        private long _selectedMaDiaChi = 0;
 
         public UC_KhachHang(TaiKhoan taiKhoan)
         {
@@ -70,6 +71,7 @@ namespace QuanLyNoiThat.Forms
             LoadSanPham();
             LoadGioHang();
             LoadDonHangCuaToi();
+            LoadDiaChi();
             RefreshHomeStats();
         }
 
@@ -224,7 +226,7 @@ namespace QuanLyNoiThat.Forms
 
         private void LoadGioHang()
         {
-            List<CartItem> cart = _khService.GetCart(_taiKhoan.MaTK);
+            List<ChiTietGioHang> cart = _khService.GetCart(_taiKhoan.MaTK);
             dgvGioHang.DataSource = null;
             dgvGioHang.DataSource = cart;
 
@@ -238,20 +240,27 @@ namespace QuanLyNoiThat.Forms
                 dgvGioHang.Columns["ThanhTien"].HeaderText = "Thành tiền (VNĐ)";
                 dgvGioHang.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
                 dgvGioHang.Columns["TonKhoHienTai"].HeaderText = "Tồn kho";
+
+                string[] hidden = { "MaChiTietGioHang", "MaGioHang" };
+                foreach (string col in hidden)
+                {
+                    if (dgvGioHang.Columns[col] != null)
+                        dgvGioHang.Columns[col].Visible = false;
+                }
             }
 
             lblTongTienGio.Text = "Tổng tiền: " + _khService.GetCartTotal(_taiKhoan.MaTK).ToString("N0") + " VNĐ";
         }
 
-        private CartItem GetSelectedCartItem()
+        private ChiTietGioHang GetSelectedCartItem()
         {
             if (dgvGioHang.CurrentRow == null) return null;
-            return dgvGioHang.CurrentRow.DataBoundItem as CartItem;
+            return dgvGioHang.CurrentRow.DataBoundItem as ChiTietGioHang;
         }
 
         private void dgvGioHang_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            CartItem item = GetSelectedCartItem();
+            ChiTietGioHang item = GetSelectedCartItem();
             if (item != null && item.SoLuong >= 1)
             {
                 nudSoLuongGio.Value = Math.Min(nudSoLuongGio.Maximum, item.SoLuong);
@@ -260,7 +269,7 @@ namespace QuanLyNoiThat.Forms
 
         private void btnCapNhatSL_Click(object sender, EventArgs e)
         {
-            CartItem item = GetSelectedCartItem();
+            ChiTietGioHang item = GetSelectedCartItem();
             if (item == null)
             {
                 MessageBox.Show("Vui lòng chọn sản phẩm trong giỏ hàng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -281,7 +290,7 @@ namespace QuanLyNoiThat.Forms
 
         private void btnXoaKhoiGio_Click(object sender, EventArgs e)
         {
-            CartItem item = GetSelectedCartItem();
+            ChiTietGioHang item = GetSelectedCartItem();
             if (item == null)
             {
                 MessageBox.Show("Vui lòng chọn sản phẩm cần xóa khỏi giỏ.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -460,6 +469,154 @@ namespace QuanLyNoiThat.Forms
         private void btnGoDonHang_Click(object sender, EventArgs e)
         {
             tabKhachHang.SelectedTab = tabDonHang;
+        }
+
+        #endregion
+
+        #region TAB ĐỊA CHỈ NHẬN HÀNG
+
+        private void LoadDiaChi()
+        {
+            try
+            {
+                List<DiaChi> list = _khService.GetAddresses(_taiKhoan.MaTK);
+                dgvDiaChi.DataSource = null;
+                dgvDiaChi.DataSource = list;
+
+                if (dgvDiaChi.Columns.Count > 0)
+                {
+                    dgvDiaChi.Columns["MaDiaChi"].HeaderText = "Mã ĐC";
+                    dgvDiaChi.Columns["TenNguoiNhan"].HeaderText = "Người nhận";
+                    dgvDiaChi.Columns["SoDienThoai"].HeaderText = "Số điện thoại";
+                    dgvDiaChi.Columns["DiaChiChiTiet"].HeaderText = "Địa chỉ chi tiết";
+                    dgvDiaChi.Columns["LaMacDinh"].HeaderText = "Mặc định";
+
+                    string[] hidden = { "MaTK", "HienThi" };
+                    foreach (string col in hidden)
+                    {
+                        if (dgvDiaChi.Columns[col] != null)
+                            dgvDiaChi.Columns[col].Visible = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải địa chỉ: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ClearDiaChiInputs()
+        {
+            _selectedMaDiaChi = 0;
+            txtDcTenNN.Text = string.Empty;
+            txtDcSDT.Text = string.Empty;
+            txtDcChiTiet.Text = string.Empty;
+            chkDcMacDinh.Checked = false;
+        }
+
+        private void dgvDiaChi_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= dgvDiaChi.Rows.Count) return;
+            DiaChi dc = dgvDiaChi.Rows[e.RowIndex].DataBoundItem as DiaChi;
+            if (dc == null) return;
+
+            _selectedMaDiaChi = dc.MaDiaChi;
+            txtDcTenNN.Text = dc.TenNguoiNhan;
+            txtDcSDT.Text = dc.SoDienThoai;
+            txtDcChiTiet.Text = dc.DiaChiChiTiet;
+            chkDcMacDinh.Checked = dc.LaMacDinh;
+        }
+
+        private void btnThemDC_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DiaChi dc = new DiaChi
+                {
+                    TenNguoiNhan = txtDcTenNN.Text,
+                    SoDienThoai = txtDcSDT.Text,
+                    DiaChiChiTiet = txtDcChiTiet.Text,
+                    LaMacDinh = chkDcMacDinh.Checked
+                };
+                _khService.AddAddress(_taiKhoan.MaTK, dc);
+                MessageBox.Show("Thêm địa chỉ thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadDiaChi();
+                ClearDiaChiInputs();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không thể thêm địa chỉ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnSuaDC_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DiaChi dc = new DiaChi
+                {
+                    MaDiaChi = _selectedMaDiaChi,
+                    TenNguoiNhan = txtDcTenNN.Text,
+                    SoDienThoai = txtDcSDT.Text,
+                    DiaChiChiTiet = txtDcChiTiet.Text,
+                    LaMacDinh = chkDcMacDinh.Checked
+                };
+                _khService.UpdateAddress(_taiKhoan.MaTK, dc);
+                MessageBox.Show("Cập nhật địa chỉ thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadDiaChi();
+                ClearDiaChiInputs();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không thể cập nhật địa chỉ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnXoaDC_Click(object sender, EventArgs e)
+        {
+            if (_selectedMaDiaChi <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn địa chỉ cần xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                _khService.DeleteAddress(_taiKhoan.MaTK, _selectedMaDiaChi);
+                MessageBox.Show("Đã xóa địa chỉ thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadDiaChi();
+                ClearDiaChiInputs();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không thể xóa địa chỉ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnMacDinhDC_Click(object sender, EventArgs e)
+        {
+            if (_selectedMaDiaChi <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn địa chỉ cần đặt mặc định.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                _khService.SetDefaultAddress(_taiKhoan.MaTK, _selectedMaDiaChi);
+                MessageBox.Show("Đã thiết lập địa chỉ mặc định.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadDiaChi();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnLamMoiDC_Click(object sender, EventArgs e)
+        {
+            ClearDiaChiInputs();
+            LoadDiaChi();
         }
 
         #endregion

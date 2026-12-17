@@ -4,25 +4,19 @@ using System.Collections.Generic;
 namespace QuanLyNoiThat.Models
 {
     /// <summary>
-    /// Đại diện cho một dòng chi tiết sản phẩm trong phiếu nhập kho.
-    /// </summary>
-    public class ChiTietPhieuNhap
-    {
-        public string MaSP { get; set; }
-        public int SoLuong { get; set; }
-        public decimal DonGiaNhap { get; set; }
-        public decimal ThanhTien { get; set; }
-    }
-
-    /// <summary>
-    /// Đại diện cho phiếu nhập kho hàng hóa từ nhà cung cấp.
+    /// Đại diện cho phiếu nhập kho hàng hóa từ nhà cung cấp (dbo.PhieuNhap).
     /// </summary>
     public class PhieuNhap
     {
         public string MaPN { get; set; }
         public DateTime NgayNhap { get; set; }
         public string MaNCC { get; set; }
+        public string TenNCC { get; set; }
         public string MaTK { get; set; }
+        public string TenNguoiLap { get; set; }
+        public string MaKho { get; set; }
+        public string TenKho { get; set; }
+        public string TrangThai { get; set; }
         public decimal TongTien { get; set; }
 
         /// <summary>

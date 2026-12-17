@@ -12,8 +12,11 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnDanhMuc;
         private System.Windows.Forms.Button btnNhaCungCap;
         private System.Windows.Forms.Button btnDonHang;
-        private System.Windows.Forms.Button btnKiemTraXml;
         private System.Windows.Forms.Button btnQuanLyXml;
+        private System.Windows.Forms.Button btnTaiKhoan;
+        private System.Windows.Forms.Button btnPhieuNhap;
+        private System.Windows.Forms.Button btnPhieuXuat;
+        private System.Windows.Forms.Button btnTonKho;
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblPageTitle;
@@ -35,8 +38,11 @@ namespace QuanLyNoiThat.Forms
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnDangXuat = new System.Windows.Forms.Button();
+            this.btnTonKho = new System.Windows.Forms.Button();
+            this.btnPhieuXuat = new System.Windows.Forms.Button();
+            this.btnPhieuNhap = new System.Windows.Forms.Button();
+            this.btnTaiKhoan = new System.Windows.Forms.Button();
             this.btnQuanLyXml = new System.Windows.Forms.Button();
-            this.btnKiemTraXml = new System.Windows.Forms.Button();
             this.btnDonHang = new System.Windows.Forms.Button();
             this.btnNhaCungCap = new System.Windows.Forms.Button();
             this.btnDanhMuc = new System.Windows.Forms.Button();
@@ -60,8 +66,11 @@ namespace QuanLyNoiThat.Forms
             // pnlSidebar
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.pnlSidebar.Controls.Add(this.btnDangXuat);
+            this.pnlSidebar.Controls.Add(this.btnTonKho);
+            this.pnlSidebar.Controls.Add(this.btnPhieuXuat);
+            this.pnlSidebar.Controls.Add(this.btnPhieuNhap);
+            this.pnlSidebar.Controls.Add(this.btnTaiKhoan);
             this.pnlSidebar.Controls.Add(this.btnQuanLyXml);
-            this.pnlSidebar.Controls.Add(this.btnKiemTraXml);
             this.pnlSidebar.Controls.Add(this.btnDonHang);
             this.pnlSidebar.Controls.Add(this.btnNhaCungCap);
             this.pnlSidebar.Controls.Add(this.btnDanhMuc);
@@ -184,22 +193,6 @@ namespace QuanLyNoiThat.Forms
             this.btnDonHang.UseVisualStyleBackColor = false;
             this.btnDonHang.Click += new System.EventHandler(this.btnDonHang_Click);
 
-            // btnKiemTraXml
-            this.btnKiemTraXml.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.btnKiemTraXml.FlatAppearance.BorderSize = 0;
-            this.btnKiemTraXml.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKiemTraXml.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnKiemTraXml.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.btnKiemTraXml.Location = new System.Drawing.Point(12, 354);
-            this.btnKiemTraXml.Name = "btnKiemTraXml";
-            this.btnKiemTraXml.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnKiemTraXml.Size = new System.Drawing.Size(206, 44);
-            this.btnKiemTraXml.TabIndex = 6;
-            this.btnKiemTraXml.Text = "Báo cáo/XML";
-            this.btnKiemTraXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnKiemTraXml.UseVisualStyleBackColor = false;
-            this.btnKiemTraXml.Click += new System.EventHandler(this.btnKiemTraXml_Click);
-
             // btnQuanLyXml
             this.btnQuanLyXml.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.btnQuanLyXml.FlatAppearance.BorderSize = 0;
@@ -215,6 +208,70 @@ namespace QuanLyNoiThat.Forms
             this.btnQuanLyXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnQuanLyXml.UseVisualStyleBackColor = false;
             this.btnQuanLyXml.Click += new System.EventHandler(this.btnQuanLyXml_Click);
+
+            // btnTaiKhoan
+            this.btnTaiKhoan.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnTaiKhoan.FlatAppearance.BorderSize = 0;
+            this.btnTaiKhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTaiKhoan.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnTaiKhoan.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnTaiKhoan.Location = new System.Drawing.Point(12, 458);
+            this.btnTaiKhoan.Name = "btnTaiKhoan";
+            this.btnTaiKhoan.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnTaiKhoan.Size = new System.Drawing.Size(206, 44);
+            this.btnTaiKhoan.TabIndex = 8;
+            this.btnTaiKhoan.Text = "Quản lý tài khoản";
+            this.btnTaiKhoan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTaiKhoan.UseVisualStyleBackColor = false;
+            this.btnTaiKhoan.Click += new System.EventHandler(this.btnTaiKhoan_Click);
+
+            // btnPhieuNhap (chỉ dành cho Nhân viên kho)
+            this.btnPhieuNhap.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnPhieuNhap.FlatAppearance.BorderSize = 0;
+            this.btnPhieuNhap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPhieuNhap.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnPhieuNhap.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnPhieuNhap.Location = new System.Drawing.Point(12, 354);
+            this.btnPhieuNhap.Name = "btnPhieuNhap";
+            this.btnPhieuNhap.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnPhieuNhap.Size = new System.Drawing.Size(206, 44);
+            this.btnPhieuNhap.TabIndex = 9;
+            this.btnPhieuNhap.Text = "Quản lý phiếu nhập";
+            this.btnPhieuNhap.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPhieuNhap.UseVisualStyleBackColor = false;
+            this.btnPhieuNhap.Click += new System.EventHandler(this.btnPhieuNhap_Click);
+
+            // btnPhieuXuat (Admin chỉ xem; Nhân viên kho thao tác đầy đủ)
+            this.btnPhieuXuat.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnPhieuXuat.FlatAppearance.BorderSize = 0;
+            this.btnPhieuXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPhieuXuat.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnPhieuXuat.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnPhieuXuat.Location = new System.Drawing.Point(12, 510);
+            this.btnPhieuXuat.Name = "btnPhieuXuat";
+            this.btnPhieuXuat.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnPhieuXuat.Size = new System.Drawing.Size(206, 44);
+            this.btnPhieuXuat.TabIndex = 10;
+            this.btnPhieuXuat.Text = "Quản lý phiếu xuất";
+            this.btnPhieuXuat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPhieuXuat.UseVisualStyleBackColor = false;
+            this.btnPhieuXuat.Click += new System.EventHandler(this.btnPhieuXuat_Click);
+
+            // btnTonKho (Admin & Nhân viên kho)
+            this.btnTonKho.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnTonKho.FlatAppearance.BorderSize = 0;
+            this.btnTonKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTonKho.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnTonKho.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnTonKho.Location = new System.Drawing.Point(12, 562);
+            this.btnTonKho.Name = "btnTonKho";
+            this.btnTonKho.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnTonKho.Size = new System.Drawing.Size(206, 44);
+            this.btnTonKho.TabIndex = 11;
+            this.btnTonKho.Text = "Tồn kho & Kiểm kê";
+            this.btnTonKho.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTonKho.UseVisualStyleBackColor = false;
+            this.btnTonKho.Click += new System.EventHandler(this.btnTonKho_Click);
 
             // btnDangXuat
             this.btnDangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));

@@ -8,18 +8,24 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Panel barSanPham;
         private System.Windows.Forms.Label lblTitleSanPham;
         private System.Windows.Forms.Label lblValSanPham;
-        private System.Windows.Forms.Panel cardDanhMuc;
-        private System.Windows.Forms.Panel barDanhMuc;
-        private System.Windows.Forms.Label lblTitleDanhMuc;
-        private System.Windows.Forms.Label lblValDanhMuc;
-        private System.Windows.Forms.Panel cardNhaCungCap;
-        private System.Windows.Forms.Panel barNhaCungCap;
-        private System.Windows.Forms.Label lblTitleNCC;
-        private System.Windows.Forms.Label lblValNCC;
+        private System.Windows.Forms.Label lblSubSanPham;
         private System.Windows.Forms.Panel cardTonKho;
         private System.Windows.Forms.Panel barTonKho;
         private System.Windows.Forms.Label lblTitleTonKho;
         private System.Windows.Forms.Label lblValTonKho;
+        private System.Windows.Forms.Label lblSubTonKho;
+        private System.Windows.Forms.Panel cardDoanhThu;
+        private System.Windows.Forms.Panel barDoanhThu;
+        private System.Windows.Forms.Label lblTitleDoanhThu;
+        private System.Windows.Forms.Label lblValDoanhThu;
+        private System.Windows.Forms.Label lblSubDoanhThu;
+        private System.Windows.Forms.Panel cardNhapKho;
+        private System.Windows.Forms.Panel barNhapKho;
+        private System.Windows.Forms.Label lblTitleNhapKho;
+        private System.Windows.Forms.Label lblValNhapKho;
+        private System.Windows.Forms.Label lblSubNhapKho;
+        private System.Windows.Forms.Panel pnlOrderStats;
+        private System.Windows.Forms.Label lblOrderStats;
         private System.Windows.Forms.Panel pnlGridContainer;
         private System.Windows.Forms.Panel pnlGridHeader;
         private System.Windows.Forms.Label lblGridTitle;
@@ -39,21 +45,27 @@ namespace QuanLyNoiThat.Forms
         {
             this.tlpCards = new System.Windows.Forms.TableLayoutPanel();
             this.cardSanPham = new System.Windows.Forms.Panel();
+            this.lblSubSanPham = new System.Windows.Forms.Label();
             this.lblValSanPham = new System.Windows.Forms.Label();
             this.lblTitleSanPham = new System.Windows.Forms.Label();
             this.barSanPham = new System.Windows.Forms.Panel();
-            this.cardDanhMuc = new System.Windows.Forms.Panel();
-            this.lblValDanhMuc = new System.Windows.Forms.Label();
-            this.lblTitleDanhMuc = new System.Windows.Forms.Label();
-            this.barDanhMuc = new System.Windows.Forms.Panel();
-            this.cardNhaCungCap = new System.Windows.Forms.Panel();
-            this.lblValNCC = new System.Windows.Forms.Label();
-            this.lblTitleNCC = new System.Windows.Forms.Label();
-            this.barNhaCungCap = new System.Windows.Forms.Panel();
             this.cardTonKho = new System.Windows.Forms.Panel();
+            this.lblSubTonKho = new System.Windows.Forms.Label();
             this.lblValTonKho = new System.Windows.Forms.Label();
             this.lblTitleTonKho = new System.Windows.Forms.Label();
             this.barTonKho = new System.Windows.Forms.Panel();
+            this.cardDoanhThu = new System.Windows.Forms.Panel();
+            this.lblSubDoanhThu = new System.Windows.Forms.Label();
+            this.lblValDoanhThu = new System.Windows.Forms.Label();
+            this.lblTitleDoanhThu = new System.Windows.Forms.Label();
+            this.barDoanhThu = new System.Windows.Forms.Panel();
+            this.cardNhapKho = new System.Windows.Forms.Panel();
+            this.lblSubNhapKho = new System.Windows.Forms.Label();
+            this.lblValNhapKho = new System.Windows.Forms.Label();
+            this.lblTitleNhapKho = new System.Windows.Forms.Label();
+            this.barNhapKho = new System.Windows.Forms.Panel();
+            this.pnlOrderStats = new System.Windows.Forms.Panel();
+            this.lblOrderStats = new System.Windows.Forms.Label();
             this.pnlGridContainer = new System.Windows.Forms.Panel();
             this.dgvSapHet = new System.Windows.Forms.DataGridView();
             this.pnlGridHeader = new System.Windows.Forms.Panel();
@@ -61,9 +73,10 @@ namespace QuanLyNoiThat.Forms
             this.lblGridTitle = new System.Windows.Forms.Label();
             this.tlpCards.SuspendLayout();
             this.cardSanPham.SuspendLayout();
-            this.cardDanhMuc.SuspendLayout();
-            this.cardNhaCungCap.SuspendLayout();
             this.cardTonKho.SuspendLayout();
+            this.cardDoanhThu.SuspendLayout();
+            this.cardNhapKho.SuspendLayout();
+            this.pnlOrderStats.SuspendLayout();
             this.pnlGridContainer.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSapHet)).BeginInit();
             this.pnlGridHeader.SuspendLayout();
@@ -76,116 +89,151 @@ namespace QuanLyNoiThat.Forms
             this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tlpCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tlpCards.Controls.Add(this.cardSanPham, 0, 0);
-            this.tlpCards.Controls.Add(this.cardDanhMuc, 1, 0);
-            this.tlpCards.Controls.Add(this.cardNhaCungCap, 2, 0);
-            this.tlpCards.Controls.Add(this.cardTonKho, 3, 0);
+            this.tlpCards.Controls.Add(this.cardTonKho, 1, 0);
+            this.tlpCards.Controls.Add(this.cardDoanhThu, 2, 0);
+            this.tlpCards.Controls.Add(this.cardNhapKho, 3, 0);
             this.tlpCards.Dock = System.Windows.Forms.DockStyle.Top;
             this.tlpCards.Location = new System.Drawing.Point(0, 0);
-            this.tlpCards.Name = "tlpCards";
             this.tlpCards.RowCount = 1;
             this.tlpCards.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpCards.Size = new System.Drawing.Size(1018, 130);
-            this.tlpCards.TabIndex = 0;
+            this.tlpCards.Size = new System.Drawing.Size(1018, 136);
 
             // cardSanPham
             this.cardSanPham.BackColor = System.Drawing.Color.White;
+            this.cardSanPham.Controls.Add(this.lblSubSanPham);
             this.cardSanPham.Controls.Add(this.lblValSanPham);
             this.cardSanPham.Controls.Add(this.lblTitleSanPham);
             this.cardSanPham.Controls.Add(this.barSanPham);
             this.cardSanPham.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cardSanPham.Margin = new System.Windows.Forms.Padding(0, 0, 12, 12);
-            this.cardSanPham.Name = "cardSanPham";
+            this.cardSanPham.Margin = new System.Windows.Forms.Padding(0, 0, 10, 10);
 
             this.barSanPham.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
             this.barSanPham.Dock = System.Windows.Forms.DockStyle.Top;
             this.barSanPham.Size = new System.Drawing.Size(242, 5);
 
             this.lblTitleSanPham.AutoSize = true;
-            this.lblTitleSanPham.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblTitleSanPham.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblTitleSanPham.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblTitleSanPham.Location = new System.Drawing.Point(16, 22);
-            this.lblTitleSanPham.Text = "Tổng số sản phẩm";
+            this.lblTitleSanPham.Location = new System.Drawing.Point(14, 16);
+            this.lblTitleSanPham.Text = "Sản phẩm đang kinh doanh";
 
             this.lblValSanPham.AutoSize = true;
-            this.lblValSanPham.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
+            this.lblValSanPham.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblValSanPham.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.lblValSanPham.Location = new System.Drawing.Point(16, 52);
+            this.lblValSanPham.Location = new System.Drawing.Point(14, 42);
             this.lblValSanPham.Text = "0";
 
-            // cardDanhMuc
-            this.cardDanhMuc.BackColor = System.Drawing.Color.White;
-            this.cardDanhMuc.Controls.Add(this.lblValDanhMuc);
-            this.cardDanhMuc.Controls.Add(this.lblTitleDanhMuc);
-            this.cardDanhMuc.Controls.Add(this.barDanhMuc);
-            this.cardDanhMuc.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cardDanhMuc.Margin = new System.Windows.Forms.Padding(6, 0, 12, 12);
-            this.cardDanhMuc.Name = "cardDanhMuc";
-
-            this.barDanhMuc.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.barDanhMuc.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barDanhMuc.Size = new System.Drawing.Size(242, 5);
-
-            this.lblTitleDanhMuc.AutoSize = true;
-            this.lblTitleDanhMuc.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblTitleDanhMuc.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblTitleDanhMuc.Location = new System.Drawing.Point(16, 22);
-            this.lblTitleDanhMuc.Text = "Tổng số danh mục";
-
-            this.lblValDanhMuc.AutoSize = true;
-            this.lblValDanhMuc.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
-            this.lblValDanhMuc.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.lblValDanhMuc.Location = new System.Drawing.Point(16, 52);
-            this.lblValDanhMuc.Text = "0";
-
-            // cardNhaCungCap
-            this.cardNhaCungCap.BackColor = System.Drawing.Color.White;
-            this.cardNhaCungCap.Controls.Add(this.lblValNCC);
-            this.cardNhaCungCap.Controls.Add(this.lblTitleNCC);
-            this.cardNhaCungCap.Controls.Add(this.barNhaCungCap);
-            this.cardNhaCungCap.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cardNhaCungCap.Margin = new System.Windows.Forms.Padding(6, 0, 12, 12);
-            this.cardNhaCungCap.Name = "cardNhaCungCap";
-
-            this.barNhaCungCap.BackColor = System.Drawing.Color.FromArgb(14, 165, 233);
-            this.barNhaCungCap.Dock = System.Windows.Forms.DockStyle.Top;
-            this.barNhaCungCap.Size = new System.Drawing.Size(242, 5);
-
-            this.lblTitleNCC.AutoSize = true;
-            this.lblTitleNCC.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblTitleNCC.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblTitleNCC.Location = new System.Drawing.Point(16, 22);
-            this.lblTitleNCC.Text = "Tổng số nhà cung cấp";
-
-            this.lblValNCC.AutoSize = true;
-            this.lblValNCC.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
-            this.lblValNCC.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.lblValNCC.Location = new System.Drawing.Point(16, 52);
-            this.lblValNCC.Text = "0";
+            this.lblSubSanPham.AutoSize = true;
+            this.lblSubSanPham.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblSubSanPham.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblSubSanPham.Location = new System.Drawing.Point(14, 92);
+            this.lblSubSanPham.Text = "DM: 0 | NCC: 0 | TK: 0";
 
             // cardTonKho
             this.cardTonKho.BackColor = System.Drawing.Color.White;
+            this.cardTonKho.Controls.Add(this.lblSubTonKho);
             this.cardTonKho.Controls.Add(this.lblValTonKho);
             this.cardTonKho.Controls.Add(this.lblTitleTonKho);
             this.cardTonKho.Controls.Add(this.barTonKho);
             this.cardTonKho.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cardTonKho.Margin = new System.Windows.Forms.Padding(6, 0, 0, 12);
-            this.cardTonKho.Name = "cardTonKho";
+            this.cardTonKho.Margin = new System.Windows.Forms.Padding(5, 0, 10, 10);
 
             this.barTonKho.BackColor = System.Drawing.Color.FromArgb(249, 115, 22);
             this.barTonKho.Dock = System.Windows.Forms.DockStyle.Top;
             this.barTonKho.Size = new System.Drawing.Size(242, 5);
 
             this.lblTitleTonKho.AutoSize = true;
-            this.lblTitleTonKho.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblTitleTonKho.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblTitleTonKho.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
-            this.lblTitleTonKho.Location = new System.Drawing.Point(16, 22);
+            this.lblTitleTonKho.Location = new System.Drawing.Point(14, 16);
             this.lblTitleTonKho.Text = "Tổng số lượng tồn kho";
 
             this.lblValTonKho.AutoSize = true;
-            this.lblValTonKho.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
+            this.lblValTonKho.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.lblValTonKho.ForeColor = System.Drawing.Color.FromArgb(234, 88, 12);
-            this.lblValTonKho.Location = new System.Drawing.Point(16, 52);
+            this.lblValTonKho.Location = new System.Drawing.Point(14, 42);
             this.lblValTonKho.Text = "0";
+
+            this.lblSubTonKho.AutoSize = true;
+            this.lblSubTonKho.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblSubTonKho.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblSubTonKho.Location = new System.Drawing.Point(14, 92);
+            this.lblSubTonKho.Text = "Giá trị tồn: 0 VNĐ";
+
+            // cardDoanhThu
+            this.cardDoanhThu.BackColor = System.Drawing.Color.White;
+            this.cardDoanhThu.Controls.Add(this.lblSubDoanhThu);
+            this.cardDoanhThu.Controls.Add(this.lblValDoanhThu);
+            this.cardDoanhThu.Controls.Add(this.lblTitleDoanhThu);
+            this.cardDoanhThu.Controls.Add(this.barDoanhThu);
+            this.cardDoanhThu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cardDoanhThu.Margin = new System.Windows.Forms.Padding(5, 0, 10, 10);
+
+            this.barDoanhThu.BackColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.barDoanhThu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barDoanhThu.Size = new System.Drawing.Size(242, 5);
+
+            this.lblTitleDoanhThu.AutoSize = true;
+            this.lblTitleDoanhThu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblTitleDoanhThu.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblTitleDoanhThu.Location = new System.Drawing.Point(14, 16);
+            this.lblTitleDoanhThu.Text = "Tổng doanh thu (Hoàn thành)";
+
+            this.lblValDoanhThu.AutoSize = true;
+            this.lblValDoanhThu.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblValDoanhThu.ForeColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.lblValDoanhThu.Location = new System.Drawing.Point(14, 48);
+            this.lblValDoanhThu.Text = "0 VNĐ";
+
+            this.lblSubDoanhThu.AutoSize = true;
+            this.lblSubDoanhThu.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblSubDoanhThu.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblSubDoanhThu.Location = new System.Drawing.Point(14, 92);
+            this.lblSubDoanhThu.Text = "Không tính đơn hủy / từ chối";
+
+            // cardNhapKho
+            this.cardNhapKho.BackColor = System.Drawing.Color.White;
+            this.cardNhapKho.Controls.Add(this.lblSubNhapKho);
+            this.cardNhapKho.Controls.Add(this.lblValNhapKho);
+            this.cardNhapKho.Controls.Add(this.lblTitleNhapKho);
+            this.cardNhapKho.Controls.Add(this.barNhapKho);
+            this.cardNhapKho.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cardNhapKho.Margin = new System.Windows.Forms.Padding(5, 0, 0, 10);
+
+            this.barNhapKho.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.barNhapKho.Dock = System.Windows.Forms.DockStyle.Top;
+            this.barNhapKho.Size = new System.Drawing.Size(242, 5);
+
+            this.lblTitleNhapKho.AutoSize = true;
+            this.lblTitleNhapKho.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblTitleNhapKho.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblTitleNhapKho.Location = new System.Drawing.Point(14, 16);
+            this.lblTitleNhapKho.Text = "Tổng giá trị nhập kho";
+
+            this.lblValNhapKho.AutoSize = true;
+            this.lblValNhapKho.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblValNhapKho.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblValNhapKho.Location = new System.Drawing.Point(14, 48);
+            this.lblValNhapKho.Text = "0 VNĐ";
+
+            this.lblSubNhapKho.AutoSize = true;
+            this.lblSubNhapKho.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblSubNhapKho.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.lblSubNhapKho.Location = new System.Drawing.Point(14, 92);
+            this.lblSubNhapKho.Text = "Tính theo phiếu nhập hoàn thành";
+
+            // pnlOrderStats
+            this.pnlOrderStats.BackColor = System.Drawing.Color.White;
+            this.pnlOrderStats.Controls.Add(this.lblOrderStats);
+            this.pnlOrderStats.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlOrderStats.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.pnlOrderStats.Size = new System.Drawing.Size(1018, 46);
+
+            this.lblOrderStats.AutoSize = true;
+            this.lblOrderStats.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblOrderStats.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblOrderStats.Location = new System.Drawing.Point(14, 13);
+            this.lblOrderStats.Text = "Thống kê đơn hàng: Tổng: 0 | Chờ xác nhận: 0 | Đang chuẩn bị: 0 | Đã xuất kho: 0 | Hoàn thành: 0 | Đã hủy: 0";
 
             // pnlGridContainer
             this.pnlGridContainer.BackColor = System.Drawing.Color.White;
@@ -194,7 +242,6 @@ namespace QuanLyNoiThat.Forms
             this.pnlGridContainer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlGridContainer.Padding = new System.Windows.Forms.Padding(16);
 
-            // pnlGridHeader
             this.pnlGridHeader.Controls.Add(this.btnRefresh);
             this.pnlGridHeader.Controls.Add(this.lblGridTitle);
             this.pnlGridHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -218,7 +265,6 @@ namespace QuanLyNoiThat.Forms
             this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
 
-            // dgvSapHet
             this.dgvSapHet.AllowUserToAddRows = false;
             this.dgvSapHet.AllowUserToDeleteRows = false;
             this.dgvSapHet.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -230,12 +276,12 @@ namespace QuanLyNoiThat.Forms
             this.dgvSapHet.RowHeadersVisible = false;
             this.dgvSapHet.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
-            // FrmDashboard
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
             this.ClientSize = new System.Drawing.Size(1018, 624);
             this.Controls.Add(this.pnlGridContainer);
+            this.Controls.Add(this.pnlOrderStats);
             this.Controls.Add(this.tlpCards);
             this.Name = "FrmDashboard";
             this.Text = "Dashboard";
@@ -243,12 +289,14 @@ namespace QuanLyNoiThat.Forms
             this.tlpCards.ResumeLayout(false);
             this.cardSanPham.ResumeLayout(false);
             this.cardSanPham.PerformLayout();
-            this.cardDanhMuc.ResumeLayout(false);
-            this.cardDanhMuc.PerformLayout();
-            this.cardNhaCungCap.ResumeLayout(false);
-            this.cardNhaCungCap.PerformLayout();
             this.cardTonKho.ResumeLayout(false);
             this.cardTonKho.PerformLayout();
+            this.cardDoanhThu.ResumeLayout(false);
+            this.cardDoanhThu.PerformLayout();
+            this.cardNhapKho.ResumeLayout(false);
+            this.cardNhapKho.PerformLayout();
+            this.pnlOrderStats.ResumeLayout(false);
+            this.pnlOrderStats.PerformLayout();
             this.pnlGridContainer.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSapHet)).EndInit();
             this.pnlGridHeader.ResumeLayout(false);

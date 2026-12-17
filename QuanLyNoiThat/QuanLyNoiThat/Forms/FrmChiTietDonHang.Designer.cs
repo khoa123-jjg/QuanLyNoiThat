@@ -13,6 +13,9 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Label lblTrangThai;
         private System.Windows.Forms.Label lblTongTien;
         private System.Windows.Forms.DataGridView dgvChiTiet;
+        private System.Windows.Forms.Panel pnlLichSu;
+        private System.Windows.Forms.Label lblLichSuTitle;
+        private System.Windows.Forms.DataGridView dgvLichSu;
         private System.Windows.Forms.Panel pnlBottom;
         private System.Windows.Forms.Button btnDong;
 
@@ -37,10 +40,15 @@ namespace QuanLyNoiThat.Forms
             this.lblNgayDat = new System.Windows.Forms.Label();
             this.lblMaDH = new System.Windows.Forms.Label();
             this.dgvChiTiet = new System.Windows.Forms.DataGridView();
+            this.pnlLichSu = new System.Windows.Forms.Panel();
+            this.dgvLichSu = new System.Windows.Forms.DataGridView();
+            this.lblLichSuTitle = new System.Windows.Forms.Label();
             this.pnlBottom = new System.Windows.Forms.Panel();
             this.btnDong = new System.Windows.Forms.Button();
             this.pnlInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChiTiet)).BeginInit();
+            this.pnlLichSu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvLichSu)).BeginInit();
             this.pnlBottom.SuspendLayout();
             this.SuspendLayout();
 
@@ -104,6 +112,31 @@ namespace QuanLyNoiThat.Forms
             this.dgvChiTiet.RowHeadersVisible = false;
             this.dgvChiTiet.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
+            // pnlLichSu
+            this.pnlLichSu.BackColor = System.Drawing.Color.White;
+            this.pnlLichSu.Controls.Add(this.dgvLichSu);
+            this.pnlLichSu.Controls.Add(this.lblLichSuTitle);
+            this.pnlLichSu.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlLichSu.Padding = new System.Windows.Forms.Padding(12, 8, 12, 8);
+            this.pnlLichSu.Size = new System.Drawing.Size(760, 175);
+
+            this.lblLichSuTitle.AutoSize = true;
+            this.lblLichSuTitle.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblLichSuTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.lblLichSuTitle.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.lblLichSuTitle.Padding = new System.Windows.Forms.Padding(0, 0, 0, 6);
+            this.lblLichSuTitle.Text = "Lịch sử trạng thái đơn hàng:";
+
+            this.dgvLichSu.AllowUserToAddRows = false;
+            this.dgvLichSu.AllowUserToDeleteRows = false;
+            this.dgvLichSu.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvLichSu.BackgroundColor = System.Drawing.Color.White;
+            this.dgvLichSu.ColumnHeadersHeight = 30;
+            this.dgvLichSu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvLichSu.ReadOnly = true;
+            this.dgvLichSu.RowHeadersVisible = false;
+            this.dgvLichSu.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+
             // pnlBottom
             this.pnlBottom.BackColor = System.Drawing.Color.White;
             this.pnlBottom.Controls.Add(this.btnDong);
@@ -126,8 +159,9 @@ namespace QuanLyNoiThat.Forms
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
-            this.ClientSize = new System.Drawing.Size(760, 480);
+            this.ClientSize = new System.Drawing.Size(760, 620);
             this.Controls.Add(this.dgvChiTiet);
+            this.Controls.Add(this.pnlLichSu);
             this.Controls.Add(this.pnlBottom);
             this.Controls.Add(this.pnlInfo);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -138,6 +172,9 @@ namespace QuanLyNoiThat.Forms
             this.pnlInfo.ResumeLayout(false);
             this.pnlInfo.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvChiTiet)).EndInit();
+            this.pnlLichSu.ResumeLayout(false);
+            this.pnlLichSu.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvLichSu)).EndInit();
             this.pnlBottom.ResumeLayout(false);
             this.ResumeLayout(false);
         }

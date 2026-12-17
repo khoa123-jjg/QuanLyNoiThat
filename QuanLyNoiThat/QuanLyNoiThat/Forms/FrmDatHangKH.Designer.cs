@@ -4,6 +4,8 @@ namespace QuanLyNoiThat.Forms
     {
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Panel pnlInfo;
+        private System.Windows.Forms.Label lblChonDiaChi;
+        private System.Windows.Forms.ComboBox cboDiaChi;
         private System.Windows.Forms.Label lblTenNguoiNhan;
         private System.Windows.Forms.TextBox txtTenNguoiNhan;
         private System.Windows.Forms.Label lblSDT;
@@ -32,6 +34,8 @@ namespace QuanLyNoiThat.Forms
         private void InitializeComponent()
         {
             this.pnlInfo = new System.Windows.Forms.Panel();
+            this.cboDiaChi = new System.Windows.Forms.ComboBox();
+            this.lblChonDiaChi = new System.Windows.Forms.Label();
             this.txtGhiChu = new System.Windows.Forms.TextBox();
             this.lblGhiChu = new System.Windows.Forms.Label();
             this.cboPhuongThuc = new System.Windows.Forms.ComboBox();
@@ -53,6 +57,8 @@ namespace QuanLyNoiThat.Forms
             this.SuspendLayout();
 
             this.pnlInfo.BackColor = System.Drawing.Color.White;
+            this.pnlInfo.Controls.Add(this.cboDiaChi);
+            this.pnlInfo.Controls.Add(this.lblChonDiaChi);
             this.pnlInfo.Controls.Add(this.txtGhiChu);
             this.pnlInfo.Controls.Add(this.lblGhiChu);
             this.pnlInfo.Controls.Add(this.cboPhuongThuc);
@@ -64,52 +70,63 @@ namespace QuanLyNoiThat.Forms
             this.pnlInfo.Controls.Add(this.txtTenNguoiNhan);
             this.pnlInfo.Controls.Add(this.lblTenNguoiNhan);
             this.pnlInfo.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlInfo.Size = new System.Drawing.Size(780, 185);
+            this.pnlInfo.Size = new System.Drawing.Size(780, 236);
+
+            this.lblChonDiaChi.AutoSize = true;
+            this.lblChonDiaChi.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChonDiaChi.Location = new System.Drawing.Point(16, 10);
+            this.lblChonDiaChi.Text = "Chọn địa chỉ đã lưu:";
+
+            this.cboDiaChi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboDiaChi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cboDiaChi.Location = new System.Drawing.Point(155, 8);
+            this.cboDiaChi.Size = new System.Drawing.Size(605, 24);
+            this.cboDiaChi.SelectedIndexChanged += new System.EventHandler(this.cboDiaChi_SelectedIndexChanged);
 
             this.lblTenNguoiNhan.AutoSize = true;
             this.lblTenNguoiNhan.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblTenNguoiNhan.Location = new System.Drawing.Point(16, 12);
+            this.lblTenNguoiNhan.Location = new System.Drawing.Point(16, 44);
             this.lblTenNguoiNhan.Text = "Tên người nhận (*):";
 
             this.txtTenNguoiNhan.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtTenNguoiNhan.Location = new System.Drawing.Point(16, 34);
+            this.txtTenNguoiNhan.Location = new System.Drawing.Point(16, 66);
             this.txtTenNguoiNhan.Size = new System.Drawing.Size(360, 25);
 
             this.lblSDT.AutoSize = true;
             this.lblSDT.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblSDT.Location = new System.Drawing.Point(396, 12);
+            this.lblSDT.Location = new System.Drawing.Point(396, 44);
             this.lblSDT.Text = "Số điện thoại (*):";
 
             this.txtSDT.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtSDT.Location = new System.Drawing.Point(396, 34);
+            this.txtSDT.Location = new System.Drawing.Point(396, 66);
             this.txtSDT.Size = new System.Drawing.Size(364, 25);
 
             this.lblDiaChi.AutoSize = true;
             this.lblDiaChi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblDiaChi.Location = new System.Drawing.Point(16, 68);
+            this.lblDiaChi.Location = new System.Drawing.Point(16, 100);
             this.lblDiaChi.Text = "Địa chỉ giao hàng (*):";
 
             this.txtDiaChi.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtDiaChi.Location = new System.Drawing.Point(16, 90);
+            this.txtDiaChi.Location = new System.Drawing.Point(16, 122);
             this.txtDiaChi.Size = new System.Drawing.Size(744, 25);
 
             this.lblPhuongThuc.AutoSize = true;
             this.lblPhuongThuc.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblPhuongThuc.Location = new System.Drawing.Point(16, 124);
+            this.lblPhuongThuc.Location = new System.Drawing.Point(16, 158);
             this.lblPhuongThuc.Text = "Phương thức thanh toán:";
 
             this.cboPhuongThuc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboPhuongThuc.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.cboPhuongThuc.Location = new System.Drawing.Point(16, 146);
+            this.cboPhuongThuc.Location = new System.Drawing.Point(16, 180);
             this.cboPhuongThuc.Size = new System.Drawing.Size(320, 25);
 
             this.lblGhiChu.AutoSize = true;
             this.lblGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblGhiChu.Location = new System.Drawing.Point(356, 124);
+            this.lblGhiChu.Location = new System.Drawing.Point(356, 158);
             this.lblGhiChu.Text = "Ghi chú:";
 
             this.txtGhiChu.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtGhiChu.Location = new System.Drawing.Point(356, 146);
+            this.txtGhiChu.Location = new System.Drawing.Point(356, 180);
             this.txtGhiChu.Size = new System.Drawing.Size(404, 25);
 
             this.dgvGioHang.AllowUserToAddRows = false;

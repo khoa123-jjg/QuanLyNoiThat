@@ -2,14 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using QuanLyNoiThat.Models;
+using QuanLyNoiThat.Services;
 
 namespace QuanLyNoiThat.Forms
 {
     /// <summary>
-    /// Form chỉ xem thông tin chi tiết đơn hàng (không làm thay đổi tồn kho).
+    /// Form xem thông tin chi tiết đơn hàng và lịch sử trạng thái từ SQL Server (không làm thay đổi tồn kho).
     /// </summary>
     public partial class FrmChiTietDonHang : Form
     {
+        private readonly DonHangService _donHangService = new DonHangService();
+
         public FrmChiTietDonHang(DonHang donHang, List<ChiTietDonHang> chiTietList = null)
         {
             InitializeComponent();
@@ -41,6 +44,37 @@ namespace QuanLyNoiThat.Forms
                 dgvChiTiet.Columns["DonGiaBan"].DefaultCellStyle.Format = "N0";
                 dgvChiTiet.Columns["ThanhTien"].HeaderText = "Thành tiền (VNĐ)";
                 dgvChiTiet.Columns["ThanhTien"].DefaultCellStyle.Format = "N0";
+            }
+
+            try
+            {
+                List<LichSuTrangThaiDonHang> lichSu = _donHangService.GetStatusHistory(dh.MaDH);
+                dgvLichSu.DataSource = null;
+                dgvLichSu.DataSource = lichSu;
+
+                if (dgvLichSu.Columns.Count > 0)
+                {
+                    dgvLichSu.Columns["TrangThaiCu"].HeaderText = "Trạng thái cũ";
+                    dgvLichSu.Columns["TrangThaiMoi"].HeaderText = "Trạng thái mới";
+                    dgvLichSu.Columns["TenNguoiThucHien"].HeaderText = "Người thực hiện";
+                    dgvLichSu.Columns["ThoiGian"].HeaderText = "Thời gian";
+                    dgvLichSu.Columns["ThoiGian"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm:ss";
+                    dgvLichSu.Columns["GhiChu"].HeaderText = "Ghi chú";
+
+                    string[] hidden = { "MaLichSu", "MaDH", "MaTKThucHien" };
+                    foreach (string col in hidden)
+                    {
+                        if (dgvLichSu.Columns[col] != null)
+                        {
+                            dgvLichSu.Columns[col].Visible = false;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không thể tải lịch sử trạng thái: " + ex.Message,
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

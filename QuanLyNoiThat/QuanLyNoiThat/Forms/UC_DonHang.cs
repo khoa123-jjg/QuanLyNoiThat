@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using QuanLyNoiThat.Models;
@@ -8,25 +9,45 @@ using QuanLyNoiThat.Services;
 namespace QuanLyNoiThat.Forms
 {
     /// <summary>
-    /// UserControl quản lý danh sách đơn hàng, tìm kiếm, lọc trạng thái, xem chi tiết và xác nhận đơn.
+    /// UserControl quản lý danh sách đơn hàng theo vai trò (Admin hoặc Nhân viên kho).
     /// </summary>
     public partial class UC_DonHang : UserControl
     {
         private readonly DonHangService _donHangService = new DonHangService();
         private readonly string _maTKNhanVien;
+        private readonly string _vaiTro;
         private bool _isLoadingFilter = false;
 
-        public UC_DonHang(string maTKNhanVien = "")
+        public UC_DonHang(string maTKNhanVien = "", string vaiTro = "Admin")
         {
             InitializeComponent();
             _maTKNhanVien = maTKNhanVien;
+            _vaiTro = string.IsNullOrWhiteSpace(vaiTro) ? "Admin" : vaiTro.Trim();
 
-            // Admin không được tự tạo đơn hàng.
             btnTaoMoi.Visible = false;
+            ApDungPhanQuyenGiaoDien();
+        }
 
-            // Căn chỉnh lại hai nút còn lại.
-            btnXemChiTiet.Location = new System.Drawing.Point(702, 14);
-            btnXacNhanDon.Location = new System.Drawing.Point(844, 14);
+        private bool IsAdmin()
+        {
+            return string.Equals(_vaiTro, "Admin", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void ApDungPhanQuyenGiaoDien()
+        {
+            bool laAdmin = IsAdmin();
+            btnXacNhanDon.Visible = laAdmin;
+            btnXacNhanDon.Enabled = laAdmin;
+            btnTuChoi.Visible = laAdmin;
+            btnTuChoi.Enabled = laAdmin;
+            btnHuyDon.Visible = laAdmin;
+            btnHuyDon.Enabled = laAdmin;
+
+            if (!laAdmin)
+            {
+                // Nhân viên kho chỉ xem chi tiết đơn được phép tiếp nhận
+                btnXemChiTiet.Location = new Point(880, 14);
+            }
         }
 
         private void UC_DonHang_Load(object sender, EventArgs e)
@@ -34,9 +55,23 @@ namespace QuanLyNoiThat.Forms
             _isLoadingFilter = true;
             cboTrangThai.Items.Clear();
             cboTrangThai.Items.Add("Tất cả");
-            cboTrangThai.Items.Add(DonHangService.TrangThaiChoXacNhan);
-            cboTrangThai.Items.Add(DonHangService.TrangThaiDaXacNhan);
-            cboTrangThai.Items.Add("HoanThanh");
+
+            if (IsAdmin())
+            {
+                cboTrangThai.Items.Add(DonHangService.TrangThaiChoXacNhan);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiDaXacNhan);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiDangChuanBi);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiDaXuatKho);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiHoanThanh);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiDaHuy);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiTuChoi);
+            }
+            else
+            {
+                cboTrangThai.Items.Add(DonHangService.TrangThaiDaXacNhan);
+                cboTrangThai.Items.Add(DonHangService.TrangThaiDangChuanBi);
+            }
+
             cboTrangThai.SelectedIndex = 0;
             _isLoadingFilter = false;
 
@@ -47,7 +82,7 @@ namespace QuanLyNoiThat.Forms
         {
             try
             {
-                List<DonHang> list = _donHangService.GetAll();
+                List<DonHang> list = _donHangService.GetOrdersForRole(_vaiTro);
                 HienThiDanhSach(list);
             }
             catch (Exception ex)
@@ -125,7 +160,7 @@ namespace QuanLyNoiThat.Forms
 
             try
             {
-                DonHang dh = _donHangService.TimTheoMaBangXPath(maDH);
+                DonHang dh = _donHangService.GetById(maDH);
                 if (dh == null)
                 {
                     MessageBox.Show("Không tìm thấy đơn hàng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -154,7 +189,7 @@ namespace QuanLyNoiThat.Forms
             }
 
             DialogResult confirm = MessageBox.Show(
-                string.Format("Xác nhận đơn hàng '{0}' và trừ tồn kho sản phẩm?", maDH),
+                string.Format("Xác nhận đơn hàng '{0}' (ChoXacNhan -> DaXacNhan)?\nLưu ý: Tồn kho chưa bị trừ ở bước này.", maDH),
                 "Xác nhận đơn hàng",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
@@ -163,14 +198,92 @@ namespace QuanLyNoiThat.Forms
 
             try
             {
-                _donHangService.XacNhanDonHang(maDH);
-                MessageBox.Show("Xác nhận đơn hàng và cập nhật tồn kho thành công.",
+                _donHangService.XacNhanDonHang(maDH, _maTKNhanVien);
+                MessageBox.Show("Xác nhận đơn hàng thành công (đơn đã chuyển sang DaXacNhan).",
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadDanhSach();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Không thể xác nhận đơn hàng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnTuChoi_Click(object sender, EventArgs e)
+        {
+            string maDH = GetSelectedMaDH();
+            if (string.IsNullOrEmpty(maDH))
+            {
+                MessageBox.Show("Vui lòng chọn đơn hàng cần từ chối.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string lyDo = PromptLyDo("Từ chối đơn hàng " + maDH, "Nhập lý do từ chối đơn hàng:");
+            if (lyDo == null) return;
+
+            try
+            {
+                _donHangService.TuChoiDonHang(maDH, _maTKNhanVien, lyDo);
+                MessageBox.Show("Đã từ chối đơn hàng thành công.",
+                    "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadDanhSach();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không thể từ chối đơn hàng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnHuyDon_Click(object sender, EventArgs e)
+        {
+            string maDH = GetSelectedMaDH();
+            if (string.IsNullOrEmpty(maDH))
+            {
+                MessageBox.Show("Vui lòng chọn đơn hàng cần hủy.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string lyDo = PromptLyDo("Hủy đơn hàng " + maDH, "Nhập lý do hủy đơn hàng:");
+            if (lyDo == null) return;
+
+            try
+            {
+                _donHangService.HuyDonHangAdmin(maDH, _maTKNhanVien, lyDo);
+                MessageBox.Show("Đã hủy đơn hàng thành công.",
+                    "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LoadDanhSach();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Không thể hủy đơn hàng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private static string PromptLyDo(string title, string caption)
+        {
+            using (Form prompt = new Form())
+            {
+                prompt.Width = 420;
+                prompt.Height = 185;
+                prompt.FormBorderStyle = FormBorderStyle.FixedDialog;
+                prompt.Text = title;
+                prompt.StartPosition = FormStartPosition.CenterParent;
+                prompt.MaximizeBox = false;
+                prompt.MinimizeBox = false;
+
+                Label lbl = new Label { Left = 16, Top = 14, Width = 370, Text = caption, Font = new Font("Segoe UI", 9.5F) };
+                TextBox txt = new TextBox { Left = 16, Top = 42, Width = 370, Font = new Font("Segoe UI", 10F) };
+                Button ok = new Button { Text = "Xác nhận", Left = 205, Width = 90, Top = 92, DialogResult = DialogResult.OK };
+                Button cancel = new Button { Text = "Hủy", Left = 302, Width = 84, Top = 92, DialogResult = DialogResult.Cancel };
+
+                prompt.Controls.Add(lbl);
+                prompt.Controls.Add(txt);
+                prompt.Controls.Add(ok);
+                prompt.Controls.Add(cancel);
+                prompt.AcceptButton = ok;
+                prompt.CancelButton = cancel;
+
+                return prompt.ShowDialog() == DialogResult.OK ? txt.Text : null;
             }
         }
 
@@ -185,8 +298,10 @@ namespace QuanLyNoiThat.Forms
 
             try
             {
-                DonHang dh = _donHangService.TimTheoMaBangXPath(maDH);
-                HienThiDanhSach(dh != null ? new List<DonHang> { dh } : new List<DonHang>());
+                List<DonHang> allowed = _donHangService.GetOrdersForRole(_vaiTro)
+                    .Where(d => string.Equals(d.MaDH, maDH, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                HienThiDanhSach(allowed);
             }
             catch (Exception ex)
             {
@@ -201,8 +316,12 @@ namespace QuanLyNoiThat.Forms
             string trangThai = cboTrangThai.SelectedItem != null ? cboTrangThai.SelectedItem.ToString() : "Tất cả";
             try
             {
-                List<DonHang> filtered = _donHangService.LocTheoTrangThaiBangXPath(trangThai);
-                HienThiDanhSach(filtered);
+                List<DonHang> list = _donHangService.GetOrdersForRole(_vaiTro);
+                if (!string.Equals(trangThai, "Tất cả", StringComparison.OrdinalIgnoreCase))
+                {
+                    list = list.Where(d => string.Equals(d.TrangThai, trangThai, StringComparison.OrdinalIgnoreCase)).ToList();
+                }
+                HienThiDanhSach(list);
             }
             catch (Exception ex)
             {
