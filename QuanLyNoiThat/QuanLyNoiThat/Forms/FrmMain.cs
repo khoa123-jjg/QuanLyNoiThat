@@ -51,6 +51,7 @@ namespace QuanLyNoiThat.Forms
                 btnNhaCungCap.Visible = true;
                 btnDonHang.Visible = true;
                 btnKiemTraXml.Visible = true;
+                btnQuanLyXml.Visible = true;
 
                 btnKiemTraXml.Text = "Báo cáo/XML";
 
@@ -66,6 +67,7 @@ namespace QuanLyNoiThat.Forms
                 btnNhaCungCap.Visible = false;
                 btnDonHang.Visible = true;
                 btnKiemTraXml.Visible = false;
+                btnQuanLyXml.Visible = false;
 
                 SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
 
@@ -217,6 +219,17 @@ namespace QuanLyNoiThat.Forms
             {
                 frm.ShowDialog(this);
             }
+        }
+
+        private void btnQuanLyXml_Click(object sender, EventArgs e)
+        {
+            if (_taiKhoanHienTai == null ||
+                !_taiKhoanHienTai.VaiTro.Equals(
+                    "Admin", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            SetActiveMenu(btnQuanLyXml, "Nhập / Xuất dữ liệu XML");
+            LoadUserControl(new UC_QuanLyXML());
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e)

@@ -121,6 +121,12 @@
     <Compile Include="Forms\UC_NhaCungCap.Designer.cs">
       <DependentUpon>UC_NhaCungCap.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\UC_QuanLyXML.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_QuanLyXML.Designer.cs">
+      <DependentUpon>UC_QuanLyXML.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\UC_SanPham.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -141,8 +147,12 @@
     <Compile Include="Services\NhaCungCapService.cs" />
     <Compile Include="Services\SanPhamService.cs" />
     <Compile Include="Services\TaiKhoanService.cs" />
+    <Compile Include="Services\XmlImportExportService.cs" />
     <Compile Include="Services\XmlValidationService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\UC_QuanLyXML.resx">
+      <DependentUpon>UC_QuanLyXML.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
