@@ -12,7 +12,6 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnDanhMuc;
         private System.Windows.Forms.Button btnNhaCungCap;
         private System.Windows.Forms.Button btnDonHang;
-        private System.Windows.Forms.Button btnKiemTraXml;
         private System.Windows.Forms.Button btnQuanLyXml;
         private System.Windows.Forms.Button btnTaiKhoan;
         private System.Windows.Forms.Button btnPhieuNhap;
@@ -44,7 +43,6 @@ namespace QuanLyNoiThat.Forms
             this.btnPhieuNhap = new System.Windows.Forms.Button();
             this.btnTaiKhoan = new System.Windows.Forms.Button();
             this.btnQuanLyXml = new System.Windows.Forms.Button();
-            this.btnKiemTraXml = new System.Windows.Forms.Button();
             this.btnDonHang = new System.Windows.Forms.Button();
             this.btnNhaCungCap = new System.Windows.Forms.Button();
             this.btnDanhMuc = new System.Windows.Forms.Button();
@@ -73,7 +71,6 @@ namespace QuanLyNoiThat.Forms
             this.pnlSidebar.Controls.Add(this.btnPhieuNhap);
             this.pnlSidebar.Controls.Add(this.btnTaiKhoan);
             this.pnlSidebar.Controls.Add(this.btnQuanLyXml);
-            this.pnlSidebar.Controls.Add(this.btnKiemTraXml);
             this.pnlSidebar.Controls.Add(this.btnDonHang);
             this.pnlSidebar.Controls.Add(this.btnNhaCungCap);
             this.pnlSidebar.Controls.Add(this.btnDanhMuc);
@@ -195,22 +192,6 @@ namespace QuanLyNoiThat.Forms
             this.btnDonHang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDonHang.UseVisualStyleBackColor = false;
             this.btnDonHang.Click += new System.EventHandler(this.btnDonHang_Click);
-
-            // btnKiemTraXml
-            this.btnKiemTraXml.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
-            this.btnKiemTraXml.FlatAppearance.BorderSize = 0;
-            this.btnKiemTraXml.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKiemTraXml.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnKiemTraXml.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
-            this.btnKiemTraXml.Location = new System.Drawing.Point(12, 354);
-            this.btnKiemTraXml.Name = "btnKiemTraXml";
-            this.btnKiemTraXml.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
-            this.btnKiemTraXml.Size = new System.Drawing.Size(206, 44);
-            this.btnKiemTraXml.TabIndex = 6;
-            this.btnKiemTraXml.Text = "Báo cáo/XML";
-            this.btnKiemTraXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnKiemTraXml.UseVisualStyleBackColor = false;
-            this.btnKiemTraXml.Click += new System.EventHandler(this.btnKiemTraXml_Click);
 
             // btnQuanLyXml
             this.btnQuanLyXml.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);

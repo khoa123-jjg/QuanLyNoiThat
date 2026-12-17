@@ -71,7 +71,7 @@ namespace QuanLyNoiThat.Forms
             this.pnlTop.Controls.Add(this.lblTitle);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTop.Location = new System.Drawing.Point(0, 0);
-            this.pnlTop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTop.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTop.Name = "pnlTop";
             this.pnlTop.Size = new System.Drawing.Size(1357, 133);
             this.pnlTop.TabIndex = 3;
@@ -85,7 +85,7 @@ namespace QuanLyNoiThat.Forms
             this.btnXacNhanNhap.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnXacNhanNhap.ForeColor = System.Drawing.Color.White;
             this.btnXacNhanNhap.Location = new System.Drawing.Point(899, 58);
-            this.btnXacNhanNhap.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnXacNhanNhap.Margin = new System.Windows.Forms.Padding(4);
             this.btnXacNhanNhap.Name = "btnXacNhanNhap";
             this.btnXacNhanNhap.Size = new System.Drawing.Size(280, 44);
             this.btnXacNhanNhap.TabIndex = 0;
@@ -101,7 +101,7 @@ namespace QuanLyNoiThat.Forms
             this.btnNhapXml.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnNhapXml.ForeColor = System.Drawing.Color.White;
             this.btnNhapXml.Location = new System.Drawing.Point(676, 58);
-            this.btnNhapXml.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnNhapXml.Margin = new System.Windows.Forms.Padding(4);
             this.btnNhapXml.Name = "btnNhapXml";
             this.btnNhapXml.Size = new System.Drawing.Size(207, 44);
             this.btnNhapXml.TabIndex = 1;
@@ -117,7 +117,7 @@ namespace QuanLyNoiThat.Forms
             this.btnXuatXml.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnXuatXml.ForeColor = System.Drawing.Color.White;
             this.btnXuatXml.Location = new System.Drawing.Point(480, 58);
-            this.btnXuatXml.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnXuatXml.Margin = new System.Windows.Forms.Padding(4);
             this.btnXuatXml.Name = "btnXuatXml";
             this.btnXuatXml.Size = new System.Drawing.Size(180, 44);
             this.btnXuatXml.TabIndex = 2;
@@ -130,7 +130,7 @@ namespace QuanLyNoiThat.Forms
             this.cboLoaiDuLieu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboLoaiDuLieu.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cboLoaiDuLieu.Location = new System.Drawing.Point(144, 64);
-            this.cboLoaiDuLieu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cboLoaiDuLieu.Margin = new System.Windows.Forms.Padding(4);
             this.cboLoaiDuLieu.Name = "cboLoaiDuLieu";
             this.cboLoaiDuLieu.Size = new System.Drawing.Size(305, 31);
             this.cboLoaiDuLieu.TabIndex = 3;
@@ -166,7 +166,7 @@ namespace QuanLyNoiThat.Forms
             this.pnlFileStatus.Controls.Add(this.lblFileTitle);
             this.pnlFileStatus.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlFileStatus.Location = new System.Drawing.Point(0, 133);
-            this.pnlFileStatus.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlFileStatus.Margin = new System.Windows.Forms.Padding(4);
             this.pnlFileStatus.Name = "pnlFileStatus";
             this.pnlFileStatus.Size = new System.Drawing.Size(1357, 89);
             this.pnlFileStatus.TabIndex = 2;
@@ -215,7 +215,7 @@ namespace QuanLyNoiThat.Forms
             this.pnlSummary.Controls.Add(this.lblTongDoc);
             this.pnlSummary.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlSummary.Location = new System.Drawing.Point(0, 222);
-            this.pnlSummary.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSummary.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSummary.Name = "pnlSummary";
             this.pnlSummary.Size = new System.Drawing.Size(1357, 59);
             this.pnlSummary.TabIndex = 1;
@@ -274,7 +274,7 @@ namespace QuanLyNoiThat.Forms
             this.pnlGrid.Controls.Add(this.lblGridTitle);
             this.pnlGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlGrid.Location = new System.Drawing.Point(0, 281);
-            this.pnlGrid.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlGrid.Margin = new System.Windows.Forms.Padding(4);
             this.pnlGrid.Name = "pnlGrid";
             this.pnlGrid.Padding = new System.Windows.Forms.Padding(21, 20, 21, 20);
             this.pnlGrid.Size = new System.Drawing.Size(1357, 487);
@@ -289,7 +289,7 @@ namespace QuanLyNoiThat.Forms
             this.dgvChiTietLoi.ColumnHeadersHeight = 34;
             this.dgvChiTietLoi.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvChiTietLoi.Location = new System.Drawing.Point(21, 53);
-            this.dgvChiTietLoi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvChiTietLoi.Margin = new System.Windows.Forms.Padding(4);
             this.dgvChiTietLoi.Name = "dgvChiTietLoi";
             this.dgvChiTietLoi.ReadOnly = true;
             this.dgvChiTietLoi.RowHeadersVisible = false;
@@ -321,7 +321,7 @@ namespace QuanLyNoiThat.Forms
             this.Controls.Add(this.pnlSummary);
             this.Controls.Add(this.pnlFileStatus);
             this.Controls.Add(this.pnlTop);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "UC_QuanLyXML";
             this.Size = new System.Drawing.Size(1357, 768);
             this.Load += new System.EventHandler(this.UC_QuanLyXML_Load);

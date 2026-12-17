@@ -50,16 +50,14 @@ namespace QuanLyNoiThat.Forms
                 btnDanhMuc.Visible = true;
                 btnNhaCungCap.Visible = true;
                 btnDonHang.Visible = true;
-                btnKiemTraXml.Visible = true;
                 btnQuanLyXml.Visible = true;
                 btnTaiKhoan.Visible = true;
                 btnPhieuNhap.Visible = false;
                 btnPhieuXuat.Visible = true;
                 btnTonKho.Visible = true;
 
-                btnKiemTraXml.Text = "Báo cáo/XML";
-
                 ShowDashboard();
+                SapXepMenuSidebar();
                 return;
             }
 
@@ -70,13 +68,13 @@ namespace QuanLyNoiThat.Forms
                 btnDanhMuc.Visible = false;
                 btnNhaCungCap.Visible = false;
                 btnDonHang.Visible = true;
-                btnKiemTraXml.Visible = false;
                 btnQuanLyXml.Visible = false;
                 btnTaiKhoan.Visible = false;
                 btnPhieuNhap.Visible = true;
                 btnPhieuXuat.Visible = true;
                 btnTonKho.Visible = true;
 
+                SapXepMenuSidebar();
                 SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
 
                 LoadUserControl(
@@ -92,7 +90,6 @@ namespace QuanLyNoiThat.Forms
                 btnDanhMuc.Visible = false;
                 btnNhaCungCap.Visible = false;
                 btnDonHang.Visible = false;
-                btnKiemTraXml.Visible = false;
                 btnQuanLyXml.Visible = false;
                 btnTaiKhoan.Visible = false;
                 btnPhieuNhap.Visible = false;
@@ -100,6 +97,7 @@ namespace QuanLyNoiThat.Forms
                 btnTonKho.Visible = false;
 
                 lblPageTitle.Text = "Cửa hàng nội thất - Khách hàng";
+                SapXepMenuSidebar();
                 LoadUserControl(new UC_KhachHang(_taiKhoanHienTai));
                 return;
             }
@@ -111,6 +109,39 @@ namespace QuanLyNoiThat.Forms
                 MessageBoxIcon.Warning);
 
             Close();
+        }
+
+        /// <summary>
+        /// Sắp xếp lại các nút menu đang hiển thị liên tiếp ngay dưới phần tiêu đề Sidebar,
+        /// giữ khoảng cách đồng đều và không làm thay đổi vị trí nút Đăng xuất ở cuối Sidebar.
+        /// </summary>
+        private void SapXepMenuSidebar()
+        {
+            Button[] menuButtons =
+            {
+                btnDashboard,
+                btnSanPham,
+                btnDanhMuc,
+                btnNhaCungCap,
+                btnDonHang,
+                btnQuanLyXml,
+                btnTaiKhoan,
+                btnPhieuNhap,
+                btnPhieuXuat,
+                btnTonKho
+            };
+
+            int currentY = pnlBrand.Bottom + 18; // Bắt đầu tại Y = 94 giống thiết kế gốc
+            const int gap = 8;
+
+            foreach (Button btn in menuButtons)
+            {
+                if (btn != null && btn.Visible)
+                {
+                    btn.Location = new Point(12, currentY);
+                    currentY += btn.Height + gap;
+                }
+            }
         }
 
         private void SetActiveMenu(Button button, string title)
@@ -218,21 +249,6 @@ namespace QuanLyNoiThat.Forms
 
             LoadUserControl(
                 new UC_DonHang(_taiKhoanHienTai.MaTK, _taiKhoanHienTai.VaiTro));
-        }
-
-        private void btnKiemTraXml_Click(object sender, EventArgs e)
-        {
-            if (_taiKhoanHienTai == null ||
-                !_taiKhoanHienTai.VaiTro.Equals(
-                    "Admin", StringComparison.OrdinalIgnoreCase))
-                return;
-
-            SetActiveMenu(btnKiemTraXml, "Báo cáo / XML");
-
-            using (FrmKiemTraXml frm = new FrmKiemTraXml())
-            {
-                frm.ShowDialog(this);
-            }
         }
 
         private void btnQuanLyXml_Click(object sender, EventArgs e)
