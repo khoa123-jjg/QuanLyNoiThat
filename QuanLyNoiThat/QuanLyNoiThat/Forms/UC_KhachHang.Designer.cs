@@ -8,6 +8,7 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.TabPage tabSanPham;
         private System.Windows.Forms.TabPage tabGioHang;
         private System.Windows.Forms.TabPage tabDonHang;
+        private System.Windows.Forms.TabPage tabDiaChi;
 
         // Tab Trang chu
         private System.Windows.Forms.Label lblChaoMung;
@@ -50,6 +51,22 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnDaNhanHang;
         private System.Windows.Forms.Button btnLamMoiDH;
         private System.Windows.Forms.DataGridView dgvDonHangCuaToi;
+
+        // Tab Dia chi
+        private System.Windows.Forms.Panel pnlDiaChiInput;
+        private System.Windows.Forms.Label lblDcTenNN;
+        private System.Windows.Forms.TextBox txtDcTenNN;
+        private System.Windows.Forms.Label lblDcSDT;
+        private System.Windows.Forms.TextBox txtDcSDT;
+        private System.Windows.Forms.Label lblDcChiTiet;
+        private System.Windows.Forms.TextBox txtDcChiTiet;
+        private System.Windows.Forms.CheckBox chkDcMacDinh;
+        private System.Windows.Forms.Button btnThemDC;
+        private System.Windows.Forms.Button btnSuaDC;
+        private System.Windows.Forms.Button btnXoaDC;
+        private System.Windows.Forms.Button btnMacDinhDC;
+        private System.Windows.Forms.Button btnLamMoiDC;
+        private System.Windows.Forms.DataGridView dgvDiaChi;
 
         protected override void Dispose(bool disposing)
         {
@@ -101,6 +118,21 @@ namespace QuanLyNoiThat.Forms
             this.btnDaNhanHang = new System.Windows.Forms.Button();
             this.btnHuyDon = new System.Windows.Forms.Button();
             this.btnXemChiTietDH = new System.Windows.Forms.Button();
+            this.tabDiaChi = new System.Windows.Forms.TabPage();
+            this.dgvDiaChi = new System.Windows.Forms.DataGridView();
+            this.pnlDiaChiInput = new System.Windows.Forms.Panel();
+            this.btnLamMoiDC = new System.Windows.Forms.Button();
+            this.btnMacDinhDC = new System.Windows.Forms.Button();
+            this.btnXoaDC = new System.Windows.Forms.Button();
+            this.btnSuaDC = new System.Windows.Forms.Button();
+            this.btnThemDC = new System.Windows.Forms.Button();
+            this.chkDcMacDinh = new System.Windows.Forms.CheckBox();
+            this.txtDcChiTiet = new System.Windows.Forms.TextBox();
+            this.lblDcChiTiet = new System.Windows.Forms.Label();
+            this.txtDcSDT = new System.Windows.Forms.TextBox();
+            this.lblDcSDT = new System.Windows.Forms.Label();
+            this.txtDcTenNN = new System.Windows.Forms.TextBox();
+            this.lblDcTenNN = new System.Windows.Forms.Label();
             this.tabKhachHang.SuspendLayout();
             this.tabTrangChu.SuspendLayout();
             this.tabSanPham.SuspendLayout();
@@ -116,6 +148,9 @@ namespace QuanLyNoiThat.Forms
             this.tabDonHang.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDonHangCuaToi)).BeginInit();
             this.pnlOrderTop.SuspendLayout();
+            this.tabDiaChi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDiaChi)).BeginInit();
+            this.pnlDiaChiInput.SuspendLayout();
             this.SuspendLayout();
 
             // tabKhachHang
@@ -123,6 +158,7 @@ namespace QuanLyNoiThat.Forms
             this.tabKhachHang.Controls.Add(this.tabSanPham);
             this.tabKhachHang.Controls.Add(this.tabGioHang);
             this.tabKhachHang.Controls.Add(this.tabDonHang);
+            this.tabKhachHang.Controls.Add(this.tabDiaChi);
             this.tabKhachHang.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabKhachHang.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.tabKhachHang.Name = "tabKhachHang";
@@ -469,6 +505,126 @@ namespace QuanLyNoiThat.Forms
             this.dgvDonHangCuaToi.RowHeadersVisible = false;
             this.dgvDonHangCuaToi.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
+            // tabDiaChi
+            this.tabDiaChi.BackColor = System.Drawing.Color.White;
+            this.tabDiaChi.Controls.Add(this.dgvDiaChi);
+            this.tabDiaChi.Controls.Add(this.pnlDiaChiInput);
+            this.tabDiaChi.Text = "Địa chỉ nhận hàng";
+
+            this.pnlDiaChiInput.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.pnlDiaChiInput.Controls.Add(this.btnLamMoiDC);
+            this.pnlDiaChiInput.Controls.Add(this.btnMacDinhDC);
+            this.pnlDiaChiInput.Controls.Add(this.btnXoaDC);
+            this.pnlDiaChiInput.Controls.Add(this.btnSuaDC);
+            this.pnlDiaChiInput.Controls.Add(this.btnThemDC);
+            this.pnlDiaChiInput.Controls.Add(this.chkDcMacDinh);
+            this.pnlDiaChiInput.Controls.Add(this.txtDcChiTiet);
+            this.pnlDiaChiInput.Controls.Add(this.lblDcChiTiet);
+            this.pnlDiaChiInput.Controls.Add(this.txtDcSDT);
+            this.pnlDiaChiInput.Controls.Add(this.lblDcSDT);
+            this.pnlDiaChiInput.Controls.Add(this.txtDcTenNN);
+            this.pnlDiaChiInput.Controls.Add(this.lblDcTenNN);
+            this.pnlDiaChiInput.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlDiaChiInput.Size = new System.Drawing.Size(1010, 175);
+
+            this.lblDcTenNN.AutoSize = true;
+            this.lblDcTenNN.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblDcTenNN.Location = new System.Drawing.Point(16, 12);
+            this.lblDcTenNN.Text = "Tên người nhận (*):";
+
+            this.txtDcTenNN.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtDcTenNN.Location = new System.Drawing.Point(16, 34);
+            this.txtDcTenNN.Size = new System.Drawing.Size(280, 25);
+
+            this.lblDcSDT.AutoSize = true;
+            this.lblDcSDT.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblDcSDT.Location = new System.Drawing.Point(316, 12);
+            this.lblDcSDT.Text = "Số điện thoại (*):";
+
+            this.txtDcSDT.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtDcSDT.Location = new System.Drawing.Point(316, 34);
+            this.txtDcSDT.Size = new System.Drawing.Size(200, 25);
+
+            this.lblDcChiTiet.AutoSize = true;
+            this.lblDcChiTiet.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblDcChiTiet.Location = new System.Drawing.Point(536, 12);
+            this.lblDcChiTiet.Text = "Địa chỉ chi tiết (*):";
+
+            this.txtDcChiTiet.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtDcChiTiet.Location = new System.Drawing.Point(536, 34);
+            this.txtDcChiTiet.Size = new System.Drawing.Size(450, 25);
+
+            this.chkDcMacDinh.AutoSize = true;
+            this.chkDcMacDinh.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.chkDcMacDinh.Location = new System.Drawing.Point(16, 74);
+            this.chkDcMacDinh.Text = "Đặt làm địa chỉ mặc định";
+
+            this.btnThemDC.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnThemDC.FlatAppearance.BorderSize = 0;
+            this.btnThemDC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThemDC.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnThemDC.ForeColor = System.Drawing.Color.White;
+            this.btnThemDC.Location = new System.Drawing.Point(16, 114);
+            this.btnThemDC.Size = new System.Drawing.Size(110, 36);
+            this.btnThemDC.Text = "Thêm";
+            this.btnThemDC.UseVisualStyleBackColor = false;
+            this.btnThemDC.Click += new System.EventHandler(this.btnThemDC_Click);
+
+            this.btnSuaDC.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnSuaDC.FlatAppearance.BorderSize = 0;
+            this.btnSuaDC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSuaDC.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSuaDC.ForeColor = System.Drawing.Color.White;
+            this.btnSuaDC.Location = new System.Drawing.Point(138, 114);
+            this.btnSuaDC.Size = new System.Drawing.Size(110, 36);
+            this.btnSuaDC.Text = "Sửa";
+            this.btnSuaDC.UseVisualStyleBackColor = false;
+            this.btnSuaDC.Click += new System.EventHandler(this.btnSuaDC_Click);
+
+            this.btnXoaDC.BackColor = System.Drawing.Color.FromArgb(249, 115, 22);
+            this.btnXoaDC.FlatAppearance.BorderSize = 0;
+            this.btnXoaDC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXoaDC.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnXoaDC.ForeColor = System.Drawing.Color.White;
+            this.btnXoaDC.Location = new System.Drawing.Point(260, 114);
+            this.btnXoaDC.Size = new System.Drawing.Size(110, 36);
+            this.btnXoaDC.Text = "Xóa";
+            this.btnXoaDC.UseVisualStyleBackColor = false;
+            this.btnXoaDC.Click += new System.EventHandler(this.btnXoaDC_Click);
+
+            this.btnMacDinhDC.BackColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnMacDinhDC.FlatAppearance.BorderSize = 0;
+            this.btnMacDinhDC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMacDinhDC.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnMacDinhDC.ForeColor = System.Drawing.Color.White;
+            this.btnMacDinhDC.Location = new System.Drawing.Point(382, 114);
+            this.btnMacDinhDC.Size = new System.Drawing.Size(160, 36);
+            this.btnMacDinhDC.Text = "Đặt làm mặc định";
+            this.btnMacDinhDC.UseVisualStyleBackColor = false;
+            this.btnMacDinhDC.Click += new System.EventHandler(this.btnMacDinhDC_Click);
+
+            this.btnLamMoiDC.BackColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnLamMoiDC.FlatAppearance.BorderSize = 0;
+            this.btnLamMoiDC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLamMoiDC.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnLamMoiDC.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnLamMoiDC.Location = new System.Drawing.Point(554, 114);
+            this.btnLamMoiDC.Size = new System.Drawing.Size(110, 36);
+            this.btnLamMoiDC.Text = "Làm mới";
+            this.btnLamMoiDC.UseVisualStyleBackColor = false;
+            this.btnLamMoiDC.Click += new System.EventHandler(this.btnLamMoiDC_Click);
+
+            this.dgvDiaChi.AllowUserToAddRows = false;
+            this.dgvDiaChi.AllowUserToDeleteRows = false;
+            this.dgvDiaChi.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDiaChi.BackgroundColor = System.Drawing.Color.White;
+            this.dgvDiaChi.ColumnHeadersHeight = 36;
+            this.dgvDiaChi.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvDiaChi.ReadOnly = true;
+            this.dgvDiaChi.RowHeadersVisible = false;
+            this.dgvDiaChi.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDiaChi.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDiaChi_CellClick);
+
             // UC_KhachHang
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -494,6 +650,10 @@ namespace QuanLyNoiThat.Forms
             this.tabDonHang.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDonHangCuaToi)).EndInit();
             this.pnlOrderTop.ResumeLayout(false);
+            this.tabDiaChi.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDiaChi)).EndInit();
+            this.pnlDiaChiInput.ResumeLayout(false);
+            this.pnlDiaChiInput.PerformLayout();
             this.ResumeLayout(false);
         }
     }

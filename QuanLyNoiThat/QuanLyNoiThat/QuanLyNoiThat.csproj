@@ -50,7 +50,9 @@
     <Compile Include="DataAccess\DanhMucSqlRepository.cs" />
     <Compile Include="DataAccess\DashboardSqlRepository.cs" />
     <Compile Include="DataAccess\DatabaseConnectionTest.cs" />
+    <Compile Include="DataAccess\DiaChiSqlRepository.cs" />
     <Compile Include="DataAccess\DonHangSqlRepository.cs" />
+    <Compile Include="DataAccess\GioHangSqlRepository.cs" />
     <Compile Include="DataAccess\NhaCungCapSqlRepository.cs" />
     <Compile Include="DataAccess\PhieuNhapSqlRepository.cs" />
     <Compile Include="DataAccess\PhieuXuatSqlRepository.cs" />
@@ -199,10 +201,13 @@
       <DependentUpon>UC_TonKhoKho.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ChiTietDonHang.cs" />
+    <Compile Include="Models\ChiTietGioHang.cs" />
     <Compile Include="Models\ChiTietPhieuNhap.cs" />
     <Compile Include="Models\ChiTietPhieuXuat.cs" />
     <Compile Include="Models\DanhMuc.cs" />
+    <Compile Include="Models\DiaChi.cs" />
     <Compile Include="Models\DonHang.cs" />
+    <Compile Include="Models\GioHang.cs" />
     <Compile Include="Models\LichSuTrangThaiDonHang.cs" />
     <Compile Include="Models\LichSuTonKho.cs" />
     <Compile Include="Models\NhaCungCap.cs" />

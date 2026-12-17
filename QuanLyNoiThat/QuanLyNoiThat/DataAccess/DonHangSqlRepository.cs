@@ -12,7 +12,7 @@ namespace QuanLyNoiThat.DataAccess
     {
         private const string SelectSql = @"
             SELECT MaDH, NgayDat, TenKhachHang, SoDienThoai,
-                   DiaChiGiao, MaTK, TrangThai, GhiChu, TongTien
+                   DiaChiGiao, MaTK, TrangThai, PhuongThucThanhToan, GhiChu, TongTien
             FROM dbo.DonHang";
 
         public List<DonHang> GetAll()
@@ -137,10 +137,10 @@ namespace QuanLyNoiThat.DataAccess
                         const string insertOrder = @"
                             INSERT INTO dbo.DonHang
                             (MaDH, NgayDat, TenKhachHang, SoDienThoai,
-                             DiaChiGiao, MaTK, TrangThai, TongTien, GhiChu)
+                             DiaChiGiao, MaTK, TrangThai, TongTien, PhuongThucThanhToan, GhiChu)
                             VALUES
                             (@MaDH, @NgayDat, @TenKhachHang, @SoDienThoai,
-                             @DiaChiGiao, @MaTK, @TrangThai, @TongTien, @GhiChu)";
+                             @DiaChiGiao, @MaTK, @TrangThai, @TongTien, @PhuongThucThanhToan, @GhiChu)";
 
                         using (SqlCommand cmd = new SqlCommand(insertOrder, conn, tran))
                         {
@@ -153,6 +153,8 @@ namespace QuanLyNoiThat.DataAccess
                                 string.IsNullOrWhiteSpace(donHang.MaTK) ? (object)DBNull.Value : donHang.MaTK;
                             cmd.Parameters.Add("@TrangThai", SqlDbType.NVarChar, 30).Value = donHang.TrangThai;
                             cmd.Parameters.Add("@TongTien", SqlDbType.Decimal).Value = donHang.TongTien;
+                            cmd.Parameters.Add("@PhuongThucThanhToan", SqlDbType.NVarChar, 30).Value =
+                                string.IsNullOrWhiteSpace(donHang.PhuongThucThanhToan) ? (object)DBNull.Value : donHang.PhuongThucThanhToan.Trim();
                             cmd.Parameters.Add("@GhiChu", SqlDbType.NVarChar, 500).Value =
                                 string.IsNullOrWhiteSpace(donHang.GhiChu) ? (object)DBNull.Value : donHang.GhiChu;
 
@@ -181,6 +183,7 @@ namespace QuanLyNoiThat.DataAccess
                             }
                         }
 
+                        InsertStatusHistory(conn, tran, donHang.MaDH, null, donHang.TrangThai, donHang.MaTK, "Khách hàng đặt đơn hàng");
                         tran.Commit();
                     }
                     catch
@@ -566,6 +569,7 @@ namespace QuanLyNoiThat.DataAccess
                 DiaChiGiao = reader["DiaChiGiao"].ToString(),
                 MaTK = reader["MaTK"] == DBNull.Value ? "" : reader["MaTK"].ToString(),
                 TrangThai = reader["TrangThai"].ToString(),
+                PhuongThucThanhToan = reader["PhuongThucThanhToan"] == DBNull.Value ? "" : reader["PhuongThucThanhToan"].ToString(),
                 GhiChu = reader["GhiChu"] == DBNull.Value ? "" : reader["GhiChu"].ToString(),
                 TongTien = Convert.ToDecimal(reader["TongTien"])
             };
