@@ -57,6 +57,7 @@
     <Compile Include="DataAccess\SanPhamSqlRepository.cs" />
     <Compile Include="DataAccess\SqlConnectionFactory.cs" />
     <Compile Include="DataAccess\TaiKhoanRepository.cs" />
+    <Compile Include="DataAccess\TonKhoSqlRepository.cs" />
     <Compile Include="DataAccess\XmlHelper.cs" />
     <Compile Include="DataAccess\XmlXPathHelper.cs" />
     <Compile Include="Form1.cs">
@@ -100,6 +101,12 @@
     </Compile>
     <Compile Include="Forms\FrmDatHangKH.Designer.cs">
       <DependentUpon>FrmDatHangKH.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmKiemKeTonKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmKiemKeTonKho.Designer.cs">
+      <DependentUpon>FrmKiemKeTonKho.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmKiemTraXml.cs">
       <SubType>Form</SubType>
@@ -185,12 +192,19 @@
     <Compile Include="Forms\UC_TaiKhoan.Designer.cs">
       <DependentUpon>UC_TaiKhoan.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\UC_TonKhoKho.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_TonKhoKho.Designer.cs">
+      <DependentUpon>UC_TonKhoKho.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\ChiTietDonHang.cs" />
     <Compile Include="Models\ChiTietPhieuNhap.cs" />
     <Compile Include="Models\ChiTietPhieuXuat.cs" />
     <Compile Include="Models\DanhMuc.cs" />
     <Compile Include="Models\DonHang.cs" />
     <Compile Include="Models\LichSuTrangThaiDonHang.cs" />
+    <Compile Include="Models\LichSuTonKho.cs" />
     <Compile Include="Models\NhaCungCap.cs" />
     <Compile Include="Models\NhanVienKho.cs" />
     <Compile Include="Models\PhieuNhap.cs" />
@@ -208,6 +222,7 @@
     <Compile Include="Services\PhieuXuatService.cs" />
     <Compile Include="Services\SanPhamService.cs" />
     <Compile Include="Services\TaiKhoanService.cs" />
+    <Compile Include="Services\TonKhoService.cs" />
     <Compile Include="Services\XmlImportExportService.cs" />
     <Compile Include="Services\XmlValidationService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

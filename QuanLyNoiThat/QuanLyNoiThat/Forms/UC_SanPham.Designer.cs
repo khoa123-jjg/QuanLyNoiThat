@@ -233,6 +233,7 @@ namespace QuanLyNoiThat.Forms
 
             this.txtSoLuongTon.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtSoLuongTon.Location = new System.Drawing.Point(468, 144);
+            this.txtSoLuongTon.ReadOnly = true;
             this.txtSoLuongTon.Size = new System.Drawing.Size(145, 24);
 
             // Image preview + select button (Right column)
