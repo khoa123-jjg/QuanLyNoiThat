@@ -16,6 +16,7 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnQuanLyXml;
         private System.Windows.Forms.Button btnTaiKhoan;
         private System.Windows.Forms.Button btnPhieuNhap;
+        private System.Windows.Forms.Button btnPhieuXuat;
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblPageTitle;
@@ -37,6 +38,7 @@ namespace QuanLyNoiThat.Forms
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnDangXuat = new System.Windows.Forms.Button();
+            this.btnPhieuXuat = new System.Windows.Forms.Button();
             this.btnPhieuNhap = new System.Windows.Forms.Button();
             this.btnTaiKhoan = new System.Windows.Forms.Button();
             this.btnQuanLyXml = new System.Windows.Forms.Button();
@@ -64,6 +66,7 @@ namespace QuanLyNoiThat.Forms
             // pnlSidebar
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.pnlSidebar.Controls.Add(this.btnDangXuat);
+            this.pnlSidebar.Controls.Add(this.btnPhieuXuat);
             this.pnlSidebar.Controls.Add(this.btnPhieuNhap);
             this.pnlSidebar.Controls.Add(this.btnTaiKhoan);
             this.pnlSidebar.Controls.Add(this.btnQuanLyXml);
@@ -253,6 +256,22 @@ namespace QuanLyNoiThat.Forms
             this.btnPhieuNhap.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPhieuNhap.UseVisualStyleBackColor = false;
             this.btnPhieuNhap.Click += new System.EventHandler(this.btnPhieuNhap_Click);
+
+            // btnPhieuXuat (Admin chỉ xem; Nhân viên kho thao tác đầy đủ)
+            this.btnPhieuXuat.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnPhieuXuat.FlatAppearance.BorderSize = 0;
+            this.btnPhieuXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPhieuXuat.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnPhieuXuat.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnPhieuXuat.Location = new System.Drawing.Point(12, 510);
+            this.btnPhieuXuat.Name = "btnPhieuXuat";
+            this.btnPhieuXuat.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnPhieuXuat.Size = new System.Drawing.Size(206, 44);
+            this.btnPhieuXuat.TabIndex = 10;
+            this.btnPhieuXuat.Text = "Quản lý phiếu xuất";
+            this.btnPhieuXuat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPhieuXuat.UseVisualStyleBackColor = false;
+            this.btnPhieuXuat.Click += new System.EventHandler(this.btnPhieuXuat_Click);
 
             // btnDangXuat
             this.btnDangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
