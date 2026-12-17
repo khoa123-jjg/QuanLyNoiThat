@@ -20,6 +20,13 @@ namespace QuanLyNoiThat.Forms
         {
             InitializeComponent();
             _maTKNhanVien = maTKNhanVien;
+
+            // Admin không được tự tạo đơn hàng.
+            btnTaoMoi.Visible = false;
+
+            // Căn chỉnh lại hai nút còn lại.
+            btnXemChiTiet.Location = new System.Drawing.Point(702, 14);
+            btnXacNhanDon.Location = new System.Drawing.Point(844, 14);
         }
 
         private void UC_DonHang_Load(object sender, EventArgs e)

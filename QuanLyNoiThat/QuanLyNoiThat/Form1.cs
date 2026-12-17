@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using System;
 using System.Windows.Forms;
+using QuanLyNoiThat.DataAccess;
 
 namespace QuanLyNoiThat
 {
@@ -15,6 +10,13 @@ namespace QuanLyNoiThat
         public Form1()
         {
             InitializeComponent();
+
+            MessageBox.Show(
+                DatabaseConnectionTest.TestConnection(),
+                "Kiểm tra kết nối SQL Server",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
         }
     }
 }
