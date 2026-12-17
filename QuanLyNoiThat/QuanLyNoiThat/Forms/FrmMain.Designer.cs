@@ -192,7 +192,7 @@ namespace QuanLyNoiThat.Forms
             this.btnKiemTraXml.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
             this.btnKiemTraXml.Size = new System.Drawing.Size(206, 44);
             this.btnKiemTraXml.TabIndex = 6;
-            this.btnKiemTraXml.Text = "Kiểm tra dữ liệu XML";
+            this.btnKiemTraXml.Text = "Báo cáo/XML";
             this.btnKiemTraXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnKiemTraXml.UseVisualStyleBackColor = false;
             this.btnKiemTraXml.Click += new System.EventHandler(this.btnKiemTraXml_Click);

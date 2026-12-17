@@ -23,7 +23,12 @@ namespace QuanLyNoiThat.Forms
         {
             if (_taiKhoanHienTai == null)
             {
-                MessageBox.Show("Không xác định được tài khoản đăng nhập.");
+                MessageBox.Show(
+                    "Không xác định được tài khoản đăng nhập.",
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
                 Close();
                 return;
             }
@@ -38,7 +43,6 @@ namespace QuanLyNoiThat.Forms
         {
             string vaiTro = (_taiKhoanHienTai.VaiTro ?? "").Trim();
 
-            // Admin
             if (vaiTro.Equals("Admin", StringComparison.OrdinalIgnoreCase))
             {
                 btnDashboard.Visible = true;
@@ -48,11 +52,12 @@ namespace QuanLyNoiThat.Forms
                 btnDonHang.Visible = true;
                 btnKiemTraXml.Visible = true;
 
+                btnKiemTraXml.Text = "Báo cáo/XML";
+
                 ShowDashboard();
                 return;
             }
 
-            // Nhân viên kho
             if (vaiTro.Equals("NhanVien", StringComparison.OrdinalIgnoreCase))
             {
                 btnDashboard.Visible = false;
@@ -63,12 +68,13 @@ namespace QuanLyNoiThat.Forms
                 btnKiemTraXml.Visible = false;
 
                 SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
-                string maTK = _taiKhoanHienTai.MaTK;
-                LoadUserControl(new UC_DonHang(maTK));
+
+                LoadUserControl(
+                    new UC_DonHang(_taiKhoanHienTai.MaTK));
+
                 return;
             }
 
-            // Khách hàng sẽ được mở giao diện mua sắm riêng.
             if (vaiTro.Equals("KhachHang", StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show(
@@ -82,29 +88,42 @@ namespace QuanLyNoiThat.Forms
                 return;
             }
 
-            MessageBox.Show("Vai trò tài khoản không hợp lệ.");
+            MessageBox.Show(
+                "Vai trò tài khoản không hợp lệ.",
+                "Thông báo",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+
             Close();
         }
 
         private void SetActiveMenu(Button button, string title)
         {
+            if (button == null)
+                return;
+
             if (_activeButton != null)
             {
                 _activeButton.BackColor = Color.FromArgb(30, 41, 59);
                 _activeButton.ForeColor = Color.FromArgb(226, 232, 240);
-                _activeButton.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+                _activeButton.Font =
+                    new Font("Segoe UI", 10F, FontStyle.Regular);
             }
 
             _activeButton = button;
+
             _activeButton.BackColor = Color.FromArgb(37, 99, 235);
             _activeButton.ForeColor = Color.White;
-            _activeButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            _activeButton.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
             lblPageTitle.Text = title;
         }
 
         private void LoadUserControl(UserControl uc)
         {
             pnlContent.Controls.Clear();
+
             uc.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(uc);
         }
@@ -112,6 +131,7 @@ namespace QuanLyNoiThat.Forms
         private void ShowDashboard()
         {
             SetActiveMenu(btnDashboard, "Tổng quan hệ thống");
+
             pnlContent.Controls.Clear();
 
             FrmDashboard frm = new FrmDashboard
@@ -127,47 +147,71 @@ namespace QuanLyNoiThat.Forms
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai.VaiTro == "Admin")
+            if (_taiKhoanHienTai != null &&
+                _taiKhoanHienTai.VaiTro == "Admin")
+            {
                 ShowDashboard();
+            }
         }
 
         private void btnSanPham_Click(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+            if (_taiKhoanHienTai.VaiTro != "Admin")
+                return;
 
-            SetActiveMenu(btnSanPham, "Quản lý sản phẩm nội thất");
+            SetActiveMenu(
+                btnSanPham,
+                "Quản lý sản phẩm nội thất");
+
             LoadUserControl(new UC_SanPham());
         }
 
         private void btnDanhMuc_Click(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+            if (_taiKhoanHienTai.VaiTro != "Admin")
+                return;
 
-            SetActiveMenu(btnDanhMuc, "Quản lý danh mục sản phẩm");
+            SetActiveMenu(
+                btnDanhMuc,
+                "Quản lý danh mục sản phẩm");
+
             LoadUserControl(new UC_DanhMuc());
         }
 
         private void btnNhaCungCap_Click(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+            if (_taiKhoanHienTai.VaiTro != "Admin")
+                return;
 
-            SetActiveMenu(btnNhaCungCap, "Quản lý nhà cung cấp");
+            SetActiveMenu(
+                btnNhaCungCap,
+                "Quản lý nhà cung cấp");
+
             LoadUserControl(new UC_NhaCungCap());
         }
 
         private void btnDonHang_Click(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai.VaiTro != "Admin" &&
-                _taiKhoanHienTai.VaiTro != "NhanVien")
+            string vaiTro = _taiKhoanHienTai.VaiTro ?? "";
+
+            if (!vaiTro.Equals("Admin", StringComparison.OrdinalIgnoreCase) &&
+                !vaiTro.Equals("NhanVien", StringComparison.OrdinalIgnoreCase))
                 return;
 
             SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
-            LoadUserControl(new UC_DonHang(_taiKhoanHienTai.MaTK));
+
+            LoadUserControl(
+                new UC_DonHang(_taiKhoanHienTai.MaTK));
         }
 
         private void btnKiemTraXml_Click(object sender, EventArgs e)
         {
-            if (_taiKhoanHienTai.VaiTro != "Admin") return;
+            if (_taiKhoanHienTai == null ||
+                !_taiKhoanHienTai.VaiTro.Equals(
+                    "Admin", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            SetActiveMenu(btnKiemTraXml, "Báo cáo / XML");
 
             using (FrmKiemTraXml frm = new FrmKiemTraXml())
             {
