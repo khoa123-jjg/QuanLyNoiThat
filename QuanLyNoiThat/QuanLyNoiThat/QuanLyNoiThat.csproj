@@ -52,6 +52,7 @@
     <Compile Include="DataAccess\DatabaseConnectionTest.cs" />
     <Compile Include="DataAccess\DonHangSqlRepository.cs" />
     <Compile Include="DataAccess\NhaCungCapSqlRepository.cs" />
+    <Compile Include="DataAccess\PhieuNhapSqlRepository.cs" />
     <Compile Include="DataAccess\SanPhamSqlRepository.cs" />
     <Compile Include="DataAccess\SqlConnectionFactory.cs" />
     <Compile Include="DataAccess\TaiKhoanRepository.cs" />
@@ -68,6 +69,12 @@
     </Compile>
     <Compile Include="Forms\FrmChiTietDonHang.Designer.cs">
       <DependentUpon>FrmChiTietDonHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmChiTietPhieuNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmChiTietPhieuNhap.Designer.cs">
+      <DependentUpon>FrmChiTietPhieuNhap.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmChiTietSanPhamKH.cs">
       <SubType>Form</SubType>
@@ -92,6 +99,12 @@
     </Compile>
     <Compile Include="Forms\FrmKiemTraXml.Designer.cs">
       <DependentUpon>FrmKiemTraXml.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmLapSuaPhieuNhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmLapSuaPhieuNhap.Designer.cs">
+      <DependentUpon>FrmLapSuaPhieuNhap.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmLogin.cs">
       <SubType>Form</SubType>
@@ -135,6 +148,12 @@
     <Compile Include="Forms\UC_NhaCungCap.Designer.cs">
       <DependentUpon>UC_NhaCungCap.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\UC_PhieuNhap.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_PhieuNhap.Designer.cs">
+      <DependentUpon>UC_PhieuNhap.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\UC_QuanLyXML.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -154,6 +173,7 @@
       <DependentUpon>UC_TaiKhoan.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\ChiTietDonHang.cs" />
+    <Compile Include="Models\ChiTietPhieuNhap.cs" />
     <Compile Include="Models\DanhMuc.cs" />
     <Compile Include="Models\DonHang.cs" />
     <Compile Include="Models\LichSuTrangThaiDonHang.cs" />
@@ -169,6 +189,7 @@
     <Compile Include="Services\KhachHangService.cs" />
     <Compile Include="Services\NhaCungCapService.cs" />
     <Compile Include="Services\PasswordHasher.cs" />
+    <Compile Include="Services\PhieuNhapService.cs" />
     <Compile Include="Services\SanPhamService.cs" />
     <Compile Include="Services\TaiKhoanService.cs" />
     <Compile Include="Services\XmlImportExportService.cs" />

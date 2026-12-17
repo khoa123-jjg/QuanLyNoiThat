@@ -53,6 +53,7 @@ namespace QuanLyNoiThat.Forms
                 btnKiemTraXml.Visible = true;
                 btnQuanLyXml.Visible = true;
                 btnTaiKhoan.Visible = true;
+                btnPhieuNhap.Visible = false;
 
                 btnKiemTraXml.Text = "Báo cáo/XML";
 
@@ -70,6 +71,7 @@ namespace QuanLyNoiThat.Forms
                 btnKiemTraXml.Visible = false;
                 btnQuanLyXml.Visible = false;
                 btnTaiKhoan.Visible = false;
+                btnPhieuNhap.Visible = true;
 
                 SetActiveMenu(btnDonHang, "Quản lý đơn hàng");
 
@@ -89,6 +91,7 @@ namespace QuanLyNoiThat.Forms
                 btnKiemTraXml.Visible = false;
                 btnQuanLyXml.Visible = false;
                 btnTaiKhoan.Visible = false;
+                btnPhieuNhap.Visible = false;
 
                 lblPageTitle.Text = "Cửa hàng nội thất - Khách hàng";
                 LoadUserControl(new UC_KhachHang(_taiKhoanHienTai));
@@ -246,6 +249,17 @@ namespace QuanLyNoiThat.Forms
 
             SetActiveMenu(btnTaiKhoan, "Quản lý tài khoản & Nhân viên kho");
             LoadUserControl(new UC_TaiKhoan(_taiKhoanHienTai.MaTK));
+        }
+
+        private void btnPhieuNhap_Click(object sender, EventArgs e)
+        {
+            if (_taiKhoanHienTai == null ||
+                !_taiKhoanHienTai.VaiTro.Equals(
+                    "NhanVien", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            SetActiveMenu(btnPhieuNhap, "Quản lý phiếu nhập kho");
+            LoadUserControl(new UC_PhieuNhap(_taiKhoanHienTai.MaTK));
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e)
