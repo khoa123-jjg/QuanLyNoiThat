@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -239,6 +239,85 @@ namespace QuanLyNoiThat.DataAccess
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Lấy danh sách đơn hàng thuộc về một tài khoản khách hàng cụ thể.
+        /// </summary>
+        public List<DonHang> GetByMaTK(string maTK)
+        {
+            if (string.IsNullOrWhiteSpace(maTK))
+                return new List<DonHang>();
+
+            List<DonHang> result = new List<DonHang>();
+
+            using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand(
+                SelectSql + " WHERE MaTK = @MaTK ORDER BY NgayDat DESC", conn))
+            {
+                cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value = maTK.Trim();
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                        result.Add(MapOrder(reader));
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Lấy chi tiết một đơn hàng và đảm bảo thuộc về đúng tài khoản khách hàng.
+        /// </summary>
+        public DonHang GetByIdAndMaTK(string maDH, string maTK)
+        {
+            if (string.IsNullOrWhiteSpace(maDH) || string.IsNullOrWhiteSpace(maTK))
+                return null;
+
+            using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand(
+                SelectSql + " WHERE MaDH = @MaDH AND MaTK = @MaTK", conn))
+            {
+                cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH.Trim();
+                cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value = maTK.Trim();
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (!reader.Read())
+                        return null;
+
+                    DonHang order = MapOrder(reader);
+                    reader.Close();
+                    order.ChiTiet = GetDetails(conn, null, maDH.Trim());
+                    return order;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Khách hàng cập nhật trạng thái đơn hàng của chính mình khi thỏa trạng thái hiện tại.
+        /// </summary>
+        public bool UpdateTrangThaiByCustomer(string maDH, string maTK, string expectedStatus, string newStatus)
+        {
+            const string sql = @"
+                UPDATE dbo.DonHang
+                SET TrangThai = @NewStatus
+                WHERE MaDH = @MaDH AND MaTK = @MaTK AND TrangThai = @ExpectedStatus";
+
+            using (SqlConnection conn = SqlConnectionFactory.CreateConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaDH", SqlDbType.NVarChar, 20).Value = maDH.Trim();
+                cmd.Parameters.Add("@MaTK", SqlDbType.NVarChar, 20).Value = maTK.Trim();
+                cmd.Parameters.Add("@ExpectedStatus", SqlDbType.NVarChar, 30).Value = expectedStatus;
+                cmd.Parameters.Add("@NewStatus", SqlDbType.NVarChar, 30).Value = newStatus;
+
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
         }
 
         public void ConfirmOrder(string maDH, string maTKThucHien)

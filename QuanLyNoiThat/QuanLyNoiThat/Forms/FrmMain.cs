@@ -79,14 +79,16 @@ namespace QuanLyNoiThat.Forms
 
             if (vaiTro.Equals("KhachHang", StringComparison.OrdinalIgnoreCase))
             {
-                MessageBox.Show(
-                    "Giao diện khách hàng sẽ được xây dựng ở chức năng tiếp theo.",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                btnDashboard.Visible = false;
+                btnSanPham.Visible = false;
+                btnDanhMuc.Visible = false;
+                btnNhaCungCap.Visible = false;
+                btnDonHang.Visible = false;
+                btnKiemTraXml.Visible = false;
+                btnQuanLyXml.Visible = false;
 
-                IsLogout = false;
-                Close();
+                lblPageTitle.Text = "Cửa hàng nội thất - Khách hàng";
+                LoadUserControl(new UC_KhachHang(_taiKhoanHienTai));
                 return;
             }
 
