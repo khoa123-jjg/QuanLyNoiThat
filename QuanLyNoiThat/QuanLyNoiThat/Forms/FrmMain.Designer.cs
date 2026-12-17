@@ -14,6 +14,7 @@ namespace QuanLyNoiThat.Forms
         private System.Windows.Forms.Button btnDonHang;
         private System.Windows.Forms.Button btnKiemTraXml;
         private System.Windows.Forms.Button btnQuanLyXml;
+        private System.Windows.Forms.Button btnTaiKhoan;
         private System.Windows.Forms.Button btnDangXuat;
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblPageTitle;
@@ -35,6 +36,7 @@ namespace QuanLyNoiThat.Forms
         {
             this.pnlSidebar = new System.Windows.Forms.Panel();
             this.btnDangXuat = new System.Windows.Forms.Button();
+            this.btnTaiKhoan = new System.Windows.Forms.Button();
             this.btnQuanLyXml = new System.Windows.Forms.Button();
             this.btnKiemTraXml = new System.Windows.Forms.Button();
             this.btnDonHang = new System.Windows.Forms.Button();
@@ -60,6 +62,7 @@ namespace QuanLyNoiThat.Forms
             // pnlSidebar
             this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.pnlSidebar.Controls.Add(this.btnDangXuat);
+            this.pnlSidebar.Controls.Add(this.btnTaiKhoan);
             this.pnlSidebar.Controls.Add(this.btnQuanLyXml);
             this.pnlSidebar.Controls.Add(this.btnKiemTraXml);
             this.pnlSidebar.Controls.Add(this.btnDonHang);
@@ -215,6 +218,22 @@ namespace QuanLyNoiThat.Forms
             this.btnQuanLyXml.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnQuanLyXml.UseVisualStyleBackColor = false;
             this.btnQuanLyXml.Click += new System.EventHandler(this.btnQuanLyXml_Click);
+
+            // btnTaiKhoan
+            this.btnTaiKhoan.BackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnTaiKhoan.FlatAppearance.BorderSize = 0;
+            this.btnTaiKhoan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTaiKhoan.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnTaiKhoan.ForeColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnTaiKhoan.Location = new System.Drawing.Point(12, 458);
+            this.btnTaiKhoan.Name = "btnTaiKhoan";
+            this.btnTaiKhoan.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnTaiKhoan.Size = new System.Drawing.Size(206, 44);
+            this.btnTaiKhoan.TabIndex = 8;
+            this.btnTaiKhoan.Text = "Quản lý tài khoản";
+            this.btnTaiKhoan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTaiKhoan.UseVisualStyleBackColor = false;
+            this.btnTaiKhoan.Click += new System.EventHandler(this.btnTaiKhoan_Click);
 
             // btnDangXuat
             this.btnDangXuat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
